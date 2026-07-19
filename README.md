@@ -179,7 +179,7 @@ Sample prompts:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-first state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm_hongkong/`. The tool is local-first, runs in the terminal, and is built so the publisher operates no first-party cloud service for your matters.
+**(1) Local-first state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm-hongkong/`. The tool is local-first, runs in the terminal, and is built so the publisher operates no first-party cloud service for your matters.
 
 **(2) LLM backend — you choose.** Local mode keeps prompts on your machine. Cloud mode is optional and should be a deliberate practitioner decision.
 
@@ -203,7 +203,7 @@ The Compliance Officer flags Hong Kong conduct, privacy, client-money, AML/KYC, 
 ## 📁 Where your data lives
 
 ```text
-~/.ailawfirm_hongkong/                  ← Mac/Linux
+~/.ailawfirm-hongkong/                  ← Mac/Linux
 C:\Users\YourName\.ailawfirm_hongkong\  ← Windows
 ├── palace/                             ← matter/client/citation memory
 ├── config.json                         ← settings
@@ -241,7 +241,7 @@ After it finishes, restart any open `ailawfirm-hongkong` session so the new skil
 
 - Your matter folders.
 - Your local `CLAUDE.md` customisations, where present.
-- Your `~/.ailawfirm_hongkong/` config and palace data.
+- Your `~/.ailawfirm-hongkong/` config and palace data.
 - Your chosen AI model setup.
 
 Only the installed code, skills, and template files refresh. Your practice data is not replaced by an update.
