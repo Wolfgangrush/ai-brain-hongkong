@@ -2,7 +2,7 @@
 
 ## Community language + jurisdiction review call
 
-AI Brain Hong Kong v0.1 ships in **English only**. Hong Kong law is bilingual; the Traditional Chinese layer is deferred until it can be reviewed against authoritative Hong Kong materials. Community reviewers from Hong Kong's legal practitioner base are welcomed for:
+AI Brain Hong Kong v0.1 ships its onboarding README in **English and Traditional Chinese**; the statute digests and interface remain English. Hong Kong law is bilingual; the Traditional Chinese layer is deferred until it can be reviewed against authoritative Hong Kong materials. Community reviewers from Hong Kong's legal practitioner base are welcomed for:
 
 1. Native Hong Kong legal-register review of [`GETTING_STARTED.md`](GETTING_STARTED.md).
 2. Future Traditional Chinese onboarding contributions for Hong Kong's bilingual legal environment.

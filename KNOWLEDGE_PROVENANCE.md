@@ -9,7 +9,7 @@ This file maps every domain claim in the codebase to its source. The CORPUS-AS-V
 - **Audit ledger** at [AUDIT_v0.1.md](AUDIT_v0.1.md) records the §4 Pre-Ship Checklist outcomes line-by-line.
 - **Firewall scan record** at [PII_SCAN_v0.1.md](PII_SCAN_v0.1.md) documents the v0.1 sweep. The current workspace includes a Ruff pre-push hook at `scripts/hooks/pre-push`; no standalone leak-check script is present here.
 
-**Language:** v0.1 is **English-only**. Hong Kong law is bilingual; the Traditional Chinese layer is deferred until it can be reviewed against authoritative Hong Kong materials.
+**Language:** v0.1 ships a **bilingual onboarding README (English + Traditional Chinese)**; the statute-digest corpus and software interface remain **English-only**. Hong Kong law is bilingual; the Traditional Chinese layer is deferred until it can be reviewed against authoritative Hong Kong materials.
 
 ## Provenance categories
 

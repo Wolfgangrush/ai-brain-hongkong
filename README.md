@@ -50,10 +50,10 @@ Several specialist agents are **v0.1 skeletons**. Their structure is present, bu
 
 | Script | Language | Audience | Guide |
 |---|---|---|---|
-| English | **English** | v0.1 only · Working language | [GETTING_STARTED.md](GETTING_STARTED.md) |
-| 繁體中文 | **Traditional Chinese** | Deferred Hong Kong bilingual layer | [TRANSLATION_HELP_WANTED.md](TRANSLATION_HELP_WANTED.md) |
+| English | **English** | Working language | [GETTING_STARTED.md](GETTING_STARTED.md) |
+| 繁體中文 | **Traditional Chinese (Hong Kong)** | Full README available | [**README.zh-Hant.md**](README.zh-Hant.md) |
 
-> **Honest note:** v0.1 is English-only. Hong Kong law is bilingual; Traditional Chinese is deferred and needs practitioner review before it is presented as authoritative.
+> **Honest note:** the onboarding **README ships in both English and Traditional Chinese** (Hong Kong's official languages under the Basic Law Art. 9). The **statute-digest corpus and software interface remain English** in v0.1; the ordinance names in the Chinese README use the **official Traditional Chinese titles from elegislation.gov.hk**, but the full Chinese legal-digest layer is deferred until practitioner-reviewed.
 
 ---
 
