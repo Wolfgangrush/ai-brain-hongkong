@@ -1,0 +1,84 @@
+"""Tests for hongkong_citation_validator MCP tool — Hong Kong v0.1."""
+
+from ailawfirm_hongkong.mcp_tools.citation_validator import hongkong_citation_validator
+
+
+def test_valid_hkcfa_neutral():
+    r = hongkong_citation_validator("[2024] HKCFA 12")
+    assert r["valid"] is True
+    assert r["format"] == "HKCFA"
+    assert r["year"] == 2024
+    assert r["page_or_serial"] == 12
+
+
+def test_valid_hkca_neutral():
+    r = hongkong_citation_validator("[2024] HKCA 12")
+    assert r["valid"] is True
+    assert r["format"] == "HKCA"
+
+
+def test_valid_hkcfi_neutral():
+    r = hongkong_citation_validator("[2023] HKCFI 1234")
+    assert r["valid"] is True
+    assert r["format"] == "HKCFI"
+    assert r["year"] == 2023
+    assert r["page_or_serial"] == 1234
+
+
+def test_valid_hkdc_neutral():
+    r = hongkong_citation_validator("[2024] HKDC 89")
+    assert r["valid"] is True
+    assert r["format"] == "HKDC"
+
+
+def test_valid_hkfc_neutral():
+    r = hongkong_citation_validator("[2024] HKFC 9")
+    assert r["valid"] is True
+    assert r["format"] == "HKFC"
+
+
+def test_valid_hklrd_report():
+    r = hongkong_citation_validator("(2023) 1 HKLRD 100")
+    assert r["valid"] is True
+    assert r["format"] == "HKLRD"
+    assert r["court_or_reporter"] == "1"
+    assert r["page_or_serial"] == 100
+
+
+def test_valid_hkc_report():
+    r = hongkong_citation_validator("[2023] 2 HKC 567")
+    assert r["valid"] is True
+    assert r["format"] == "HKC"
+
+
+def test_valid_hkcfar_report():
+    r = hongkong_citation_validator("(2023) 3 HKCFAR 42")
+    assert r["valid"] is True
+    assert r["format"] == "HKCFAR"
+
+
+def test_invalid_missing_brackets():
+    r = hongkong_citation_validator("2023 HKCFI 1234")
+    assert r["valid"] is False
+
+
+def test_invalid_wrong_format():
+    r = hongkong_citation_validator("[2023] HKHCF 50")
+    assert r["valid"] is False
+    assert r["format"] == "UNKNOWN"
+
+
+def test_invalid_empty_string():
+    r = hongkong_citation_validator("")
+    assert r["valid"] is False
+
+
+def test_invalid_non_string():
+    r = hongkong_citation_validator(None)
+    assert r["valid"] is False
+    assert "not a string" in r["parse_notes"]
+
+
+def test_invalid_garbage():
+    r = hongkong_citation_validator("hello world")
+    assert r["valid"] is False
