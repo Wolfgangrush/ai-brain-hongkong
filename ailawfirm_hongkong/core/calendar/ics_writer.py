@@ -4,7 +4,7 @@ ICS writer — generates RFC 5545 iCalendar file from CalendarEvents.
 Per ADR-002 D4: ICS feed is the primary calendar integration (local-first).
 Per ADR-002 D7: SUMMARY field uses entity-aliasing code; full detail goes to DESCRIPTION.
 
-PROVENANCE: STRUCTURAL (no Singapore-specific domain claim — ICS is RFC 5545).
+PROVENANCE: STRUCTURAL (no jurisdiction-specific domain claim — ICS is RFC 5545).
 """
 
 from typing import Iterable
@@ -34,10 +34,10 @@ def write_ics(events: Iterable[CalendarEvent], output_path: Path) -> dict:
         return {"ok": False, "error": "icalendar library not installed — run pip install icalendar"}
 
     cal = Calendar()
-    cal.add("prodid", "-//wolfgang_rush//AI Brain Singapore Solo v0.1//EN")
+    cal.add("prodid", "-//wolfgang_rush//AI Brain Hong Kong Solo v0.1//EN")
     cal.add("version", "2.0")
-    cal.add("x-wr-calname", "AI Brain — Singapore (matters)")
-    cal.add("x-wr-timezone", "Asia/Singapore")
+    cal.add("x-wr-calname", "AI Brain — Hong Kong (matters)")
+    cal.add("x-wr-timezone", "Asia/Hong_Kong")
 
     count = 0
     for e in events:

@@ -1,0 +1,1 @@
+"""Brain layer for the Hong Kong edition: classifier, intent map, router, retrospective memory, reception boot check, REPL, LLM bridge, and specialist prompts that coordinate the seven thin agents around deterministic local findings."""

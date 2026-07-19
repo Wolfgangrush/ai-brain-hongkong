@@ -442,8 +442,8 @@ def run_onboarding(
     print(f"  {registry.summary()}")
     print(f"\n  Wings: {', '.join(wings)}")
     print(f"\n  Registry saved to: {registry._path}")
-    print("\n  entity-aliasing entity registry: ~/.ailawfirm-singapore/alias_entities.md")
-    print("  Critical facts bootstrap: ~/.ailawfirm-singapore/critical_facts.md")
+    print("\n  entity-aliasing entity registry: ~/.ailawfirm-hongkong/alias_entities.md")
+    print("  Critical facts bootstrap: ~/.ailawfirm-hongkong/critical_facts.md")
     print("\n  Your AI will know your world from the first session.")
     print()
 

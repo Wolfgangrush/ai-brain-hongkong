@@ -13,7 +13,7 @@ Load only what you need, when you need it.
 Wake-up cost: ~600-900 tokens (L0+L1). Leaves 95%+ of context free.
 
 Reads directly from ChromaDB (collection name from BrainConfig)
-and ~/.ailawfirm-singapore/identity.txt.
+and ~/.ailawfirm-hongkong/identity.txt.
 """
 
 import os
@@ -34,7 +34,7 @@ from .config import BrainConfig
 class Layer0:
     """
     ~100 tokens. Always loaded.
-    Reads from ~/.ailawfirm-singapore/identity.txt — a plain-text file the user writes.
+    Reads from ~/.ailawfirm-hongkong/identity.txt — a plain-text file the user writes.
 
     Example identity.txt:
         I am Atlas, a personal AI assistant for Alice.
@@ -45,7 +45,7 @@ class Layer0:
 
     def __init__(self, identity_path: str = None):
         if identity_path is None:
-            identity_path = os.path.expanduser("~/.ailawfirm-singapore/identity.txt")
+            identity_path = os.path.expanduser("~/.ailawfirm-hongkong/identity.txt")
         self.path = identity_path
         self._text = None
 
@@ -58,7 +58,7 @@ class Layer0:
             with open(self.path, "r") as f:
                 self._text = f.read().strip()
         else:
-            self._text = "## L0 — IDENTITY\nNo identity configured. Create ~/.ailawfirm-singapore/identity.txt"
+            self._text = "## L0 — IDENTITY\nNo identity configured. Create ~/.ailawfirm-hongkong/identity.txt"
 
         return self._text
 
@@ -369,7 +369,7 @@ class MemoryStack:
         cfg = BrainConfig()
         self.palace_path = palace_path or cfg.palace_path
         self.identity_path = identity_path or os.path.expanduser(
-            "~/.ailawfirm-singapore/identity.txt"
+            "~/.ailawfirm-hongkong/identity.txt"
         )
 
         self.l0 = Layer0(self.identity_path)

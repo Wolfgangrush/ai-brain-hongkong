@@ -1,0 +1,1 @@
+"""Statute-core namespace for Hong Kong ordinance and rule support; statute summaries stay outside generated code, while this package marks the import boundary for future deterministic statute helpers."""

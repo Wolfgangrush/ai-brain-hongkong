@@ -35,9 +35,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Wolfgangrush/ai-law-firm-singapore"
-Repository = "https://github.com/Wolfgangrush/ai-law-firm-singapore"
-"Bug Tracker" = "https://github.com/Wolfgangrush/ai-law-firm-singapore/issues"
+Homepage = "https://github.com/Wolfgangrush/ai-brain-hongkong"
+Repository = "https://github.com/Wolfgangrush/ai-brain-hongkong"
+"Bug Tracker" = "https://github.com/Wolfgangrush/ai-brain-hongkong/issues"
 
 [tool.setuptools.packages.find]
 include = ["ailawfirm_hongkong*"]
@@ -46,7 +46,7 @@ include = ["ailawfirm_hongkong*"]
 ailawfirm_hongkong = ["templates/*.md", "templates/*.toml"]
 
 [project.scripts]
-ailawfirm-singapore = "ailawfirm_hongkong:main"
+ailawfirm-hongkong = "ailawfirm_hongkong:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "twine>=4.0"]

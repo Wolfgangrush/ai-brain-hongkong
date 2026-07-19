@@ -1,8 +1,4 @@
-"""Pseudonymisation Gateway — pre-cloud-filter middleware (v0.2 priority feature).
-
-This module strips ALL real names + government IDs + sensitive identifiers from
-user queries BEFORE any cloud-API call, then restores them in the response.
-Cloud vendors see only the abstract structure of the matter.
+"""Pseudonymisation gateway for the Hong Kong AI Law Brain; this pre-cloud PII layer strips real names, government IDs, contact details, case references, dates, and money amounts from user queries before any hosted LLM call, keeps the placeholder map in memory only, and restores the originals after the response returns.
 
 References LEGAL_EXPOSURE_PLAYBOOK §2(a) (Local-AI-Only Default pillar) +
 §3.V4 (Data Protection) + §6.D4 (no telemetry, ever) +
@@ -65,70 +61,26 @@ class TokenMap:
 
 
 # ─────────────────────────────────────────────────────────────────────────
-# Regex patterns — Hong Kong primary · Singapore NRIC/FIN · phone +65 · etc.
+# Detector definitions
 # ─────────────────────────────────────────────────────────────────────────
 
-# Aadhaar: 12 digits, optionally space-separated as 4-4-4
-AADHAAR_RE = re.compile(r"\b[2-9]\d{3}\s?\d{4}\s?\d{4}\b")
-
-# PAN: 5 alphabets + 4 digits + 1 alphabet (e.g. ABCDE1234F)
-PAN_RE = re.compile(r"\b[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]\b")
-
-# GSTIN: 2-digit state code + PAN + 1 entity number + Z + checksum
-GSTIN_RE = re.compile(r"\b\d{2}[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]\b")
-
-# Indian phone: +91 prefix optional, 10 digits starting 6-9
-PHONE_RE = re.compile(r"(?:\+91[\s-]?)?[6-9]\d{9}\b")
-
-# Email
-EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
-
-# Currency amounts (Indian context): ₹ + digits with Indian grouping or numeric
-AMOUNT_RE = re.compile(r"\(?-?\s?(?:₹|Rs\.?|INR)\s?-?\d{1,3}(?:,\d{2,3})*(?:\.\d+)?\)?")
-
-# Dates in common Indian formats: DD-MM-YYYY · DD/MM/YYYY · DD.MM.YYYY · DD-MMM-YYYY · DD Month YYYY
-DATE_RE = re.compile(
-    r"\b\d{1,2}[\s\-./](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|"
-    r"January|February|March|April|June|July|August|September|October|November|December|"
-    r"\d{1,2})[\s\-./]\d{2,4}\b"
-)
-
-# Case numbers (Bombay HC / SC / generic): "Civil Appeal No. 1234 of 2024" or "1234 of 2024"
-CASE_NO_RE = re.compile(
-    r"(?:(?:Civil|Criminal|Writ|Special Leave|SLP|WP|CRL|MAT)\s+(?:Appeal|Petition|Application)?\s*No\.?\s*\d+\s+of\s+\d{4})"
-    r"|(?:\b\d+\s+of\s+\d{4}\b)",
-    re.IGNORECASE,
-)
-
-# FIR numbers: "FIR No. 123/2024" or similar
-FIR_RE = re.compile(r"\bFIR\s+No\.?\s*\d+/\d{2,4}\b", re.IGNORECASE)
-
-# Bank account numbers: 9-18 digit standalone strings (heuristic; can false-positive on long numerics)
-BANK_ACCT_RE = re.compile(r"\b(?:A/C|Account|Acct)\.?\s*(?:No\.?)?\s*\d{9,18}\b", re.IGNORECASE)
-
-# IFSC code: 4 letters + 0 + 6 alphanumerics
-IFSC_RE = re.compile(r"\b[A-Z]{4}0[A-Z\d]{6}\b")
-
-# Vehicle registration (Indian format): SS-NN-XX-NNNN  e.g. MH-12-AB-1234
-VEHICLE_REG_RE = re.compile(r"\b[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,2}[\s-]?\d{4}\b")
-
-# Bharat (BH) series — YY BH NNNN XX (e.g. "22 BH 1234 AB")
-BH_VEHICLE_RE = re.compile(r"\b\d{2}[\s-]?BH[\s-]?\d{4}[\s-]?[A-Z]{1,2}\b")
-
-# ─────────────────────────────────────────────────────────────────────────
-# Hong Kong primary PII patterns, with Singapore coverage retained
-# ─────────────────────────────────────────────────────────────────────────
+# PRIMARY — Hong Kong. These are the native identifiers and case formats the
+# Hong Kong edition must catch before anything can leave the local process.
 
 # HKID: 1-2 letters + 6 digits + check char, optional parentheses (e.g. A123456(3))
-HKID_RE = re.compile(r"\b[A-Z]{1,2}\d{6}(?:\([0-9A]\)(?=\W|$)|[0-9A]\b)")
+HKID_RE = re.compile(r"\b[A-Z]{1,2}\d{6}\s?(?:\([0-9A]\)(?=\W|$)|[0-9A]\b)", re.IGNORECASE)
 
 # Hong Kong phone: optional +852 country code, 8 digits starting 2/3/5/6/7/9
 HK_PHONE_RE = re.compile(r"(?<!\w)(?:\+?852[\s-]?)?[235679]\d{3}[\s-]?\d{4}(?!\w)")
 
 # Hong Kong neutral citations: [YYYY] HKCFA/HKCA/HKCFI/HKDC/HKFC N
-HK_CASE_RE = re.compile(r"\[\d{4}\]\s+(?:HKCFA|HKCA|HKCFI|HKDC|HKFC)\s+\d{1,4}\b")
+HK_CASE_RE = re.compile(r"\[\d{4}\]\s*(?:HKCFA|HKCA|HKCFI|HKDC|HKFC|HKMagC|HKLdT|HKLaT|HKCT|HKCrC|HKSCT|HKOAT)\s+\d{1,4}\b")
 
-# Singapore-native PII patterns (added v0.1.1 for jurisdictional coverage)
+# RETAINED — cross-jurisdiction coverage for HK matters touching
+# India/Singapore parties. These detectors are harmless extra recall; checksum
+# or context validators are used where possible to reject shaped look-alikes.
+
+# Singapore-native PII patterns.
 
 # NRIC: S/T + 7 digits + letter (e.g. S1234567A) — for citizens/PR
 NRIC_RE = re.compile(r"\b[ST]\d{7}[A-Z]\b")
@@ -143,7 +95,7 @@ FIN_RE = re.compile(r"\b[FGM]\d{7}[A-Z]\b")
 UEN_RE = re.compile(r"\b\d{8,10}[A-Z]?\b")  # caller validates context
 
 # Singapore phone: +65 prefix or 8/9-digit format
-SG_PHONE_RE = re.compile(r"(?:\+?65[\s-]?)?[89]\d{3}[\s-]?\d{4}\b")
+SG_PHONE_RE = re.compile(r"(?<!\w)(?:\+?65[\s-]?)?[89]\d{3}[\s-]?\d{4}(?!\w)")
 
 # SGD amounts: S$
 SGD_AMOUNT_RE = re.compile(r"\(?-?\s?S\$\s?-?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?")
@@ -157,12 +109,63 @@ SG_CASE_RE = re.compile(
 # CPF (Central Provident Fund) account references
 CPF_RE = re.compile(r"\bCPF[\s:#]*\d{4}[\s-]?\d{4}\b", re.IGNORECASE)
 
+# India-native PII patterns.
+
+# Aadhaar: 12 digits, optionally space-separated as 4-4-4
+AADHAAR_RE = re.compile(r"\b[2-9]\d{3}\s?\d{4}\s?\d{4}\b")
+
+# PAN: 5 alphabets + 4 digits + 1 alphabet (e.g. ABCDE1234F)
+PAN_RE = re.compile(r"\b[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]\b")
+
+# GSTIN: 2-digit state code + PAN + 1 entity number + Z + checksum
+GSTIN_RE = re.compile(r"\b\d{2}[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]\b")
+
+# IFSC code: 4 letters + 0 + 6 alphanumerics
+IFSC_RE = re.compile(r"\b[A-Z]{4}0[A-Z\d]{6}\b")
+
+# FIR numbers: "FIR No. 123/2024" or similar
+FIR_RE = re.compile(r"\bFIR\s+No\.?\s*\d+/\d{2,4}\b", re.IGNORECASE)
+
+# Case numbers (Bombay HC / SC / generic): "Civil Appeal No. 1234 of 2024" or "1234 of 2024"
+CASE_NO_RE = re.compile(
+    r"(?:(?:Civil|Criminal|Writ|Special Leave|SLP|WP|CRL|MAT)\s+(?:Appeal|Petition|Application)?\s*No\.?\s*\d+\s+of\s+\d{4})"
+    r"|(?:\b\d+\s+of\s+\d{4}\b)",
+    re.IGNORECASE,
+)
+
+# Vehicle registration (Indian format): SS-NN-XX-NNNN  e.g. MH-12-AB-1234
+VEHICLE_REG_RE = re.compile(r"\b[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,2}[\s-]?\d{4}\b")
+
+# Bharat (BH) series — YY BH NNNN XX (e.g. "22 BH 1234 AB")
+BH_VEHICLE_RE = re.compile(r"\b\d{2}[\s-]?BH[\s-]?\d{4}[\s-]?[A-Z]{1,2}\b")
+
+# Bank account numbers: 9-18 digit standalone strings (heuristic; can false-positive on long numerics)
+BANK_ACCT_RE = re.compile(r"\b(?:A/C|Account|Acct)\.?\s*(?:No\.?)?\s*\d{9,18}\b", re.IGNORECASE)
+
+# Indian phone: +91 prefix optional, 10 digits starting 6-9
+PHONE_RE = re.compile(r"(?<!\w)(?:\+91[\s-]?)?[6-9]\d{9}(?!\w)")
+
+# Currency amounts (Indian context): ₹ + digits with Indian grouping or numeric
+AMOUNT_RE = re.compile(r"\(?-?\s?(?:₹|Rs\.?|INR)\s?-?\d{1,3}(?:,\d{2,3})*(?:\.\d+)?\)?")
+
+# Dates in common India/Singapore/Hong Kong legal-working formats:
+# DD-MM-YYYY · DD/MM/YYYY · DD.MM.YYYY · DD-MMM-YYYY · DD Month YYYY
+DATE_RE = re.compile(
+    r"\b\d{1,2}[\s\-./](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|"
+    r"January|February|March|April|June|July|August|September|October|November|December|"
+    r"\d{1,2})[\s\-./]\d{2,4}\b"
+)
+
+# Generic contact detail.
+EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+
 
 # ─────────────────────────────────────────────────────────────────────────
-# Indian name detection — heuristic (will be augmented by spaCy NER in v0.2.1)
+# Name detection — heuristic (will be augmented by spaCy NER in v0.2.1)
 # ─────────────────────────────────────────────────────────────────────────
 
-# Common Indian honorifics that precede a name
+# Common honorifics, including retained Indian forms used in HK matters with
+# Indian parties or counsel.
 HONORIFICS = {
     "Mr",
     "Mrs",
@@ -187,7 +190,7 @@ NAME_RE = re.compile(
 )
 
 # Context-anchored client / party name detection — catches the dominant real-world
-# forms a US attorney types even WITHOUT an honorific ("my client Maria Gonzalez",
+# forms a lawyer types even WITHOUT an honorific ("my client Maria Gonzalez",
 # "represent John Doe", "Smith v. Jones", "Jane Roe, executor"). High-precision
 # anchors keep false positives low. NOTE: this does NOT catch a bare, un-anchored
 # arbitrary name — robust free-form PERSON detection needs NER (spaCy), which is the
@@ -323,7 +326,7 @@ class PseudonymisationGateway:
       - Session-scoped (each gateway instance = one user session)
       - In-memory only · token_map NEVER persisted
       - Deterministic mapping (same entity within session → same placeholder)
-      - India-specific regex layer (Aadhaar · PAN · GSTIN · IFSC · case numbers etc.)
+      - Hong Kong primary PII layer, with retained India/Singapore coverage
       - Honorific-driven name detection (conservative — false negatives preferred)
       - Extensible: register_pattern() to add custom patterns per matter
 
@@ -336,20 +339,23 @@ class PseudonymisationGateway:
     """
 
     def __init__(self) -> None:
-        # Patterns in priority order — more-specific first so they don't get clobbered
+        # Patterns in priority order. Validated/long identifiers are matched before
+        # the looser phone patterns so a phone regex never claims a substring of a
+        # longer ID; this ordering fixed a real masking bug.
         # Each: (regex_pattern, entity_type_label)
         self.patterns: list[tuple[re.Pattern, str]] = [
-            # Hong Kong primary, with Singapore-native coverage retained
+            # PRIMARY — Hong Kong.
             (HKID_RE, "HKID", hkid_validate),
             (HK_CASE_RE, "HK_CASE"),
+
+            # RETAINED — cross-jurisdiction coverage for HK matters touching
+            # India/Singapore parties (harmless extra recall; validated where possible).
             (UEN_CTX_RE, "UEN"),
             (NRIC_RE, "NRIC", nric_validate),
             (FIN_RE, "FIN", nric_validate),
             (CPF_RE, "CPF"),
             (SG_CASE_RE, "SG_CASE"),
-            (SG_PHONE_RE, "SG_PHONE"),
             (SGD_AMOUNT_RE, "SGD_AMOUNT"),
-            # Indian diaspora coverage (legitimate for South Asian diaspora client matters)
             (AADHAAR_RE, "AADHAAR", aadhaar_validate),
             (PAN_RE, "PAN"),
             (GSTIN_RE, "GSTIN", gstin_validate),
@@ -360,7 +366,10 @@ class PseudonymisationGateway:
             (BH_VEHICLE_RE, "VEHICLE"),
             (BANK_ACCT_RE, "BANK_ACCT"),
             (EMAIL_RE, "EMAIL"),
+
+            # Looser phone/date patterns run after identifiers and case references.
             (HK_PHONE_RE, "HK_PHONE"),
+            (SG_PHONE_RE, "SG_PHONE"),
             (PHONE_RE, "PHONE"),
             (AMOUNT_RE, "AMOUNT"),
             (DATE_RE, "DATE"),

@@ -1,14 +1,14 @@
 """
 Brain configuration system.
 
-Priority: env vars > config file (~/.ailawfirm-singapore/config.json) > defaults
+Priority: env vars > config file (~/.ailawfirm-hongkong/config.json) > defaults
 """
 
 import json
 import os
 from pathlib import Path
 
-DEFAULT_PALACE_PATH = os.path.expanduser("~/.ailawfirm-singapore/palace")
+DEFAULT_PALACE_PATH = os.path.expanduser("~/.ailawfirm-hongkong/palace")
 DEFAULT_COLLECTION_NAME = "brain_drawers"
 DEFAULT_COMPRESSED_COLLECTION_NAME = "brain_compressed"
 

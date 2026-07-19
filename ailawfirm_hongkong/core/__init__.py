@@ -1,0 +1,1 @@
+"""Core Hong Kong legal primitives for the AI Law Brain: ontology enums, court and citation helpers, statute-facing structures, and calendar utilities that the agents and MCP tools use as their deterministic grounding layer."""

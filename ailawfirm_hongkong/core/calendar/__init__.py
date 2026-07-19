@@ -1,0 +1,1 @@
+"""Calendar core for the Hong Kong AI Law Brain; stores the lightweight event model through ontology objects, writes RFC 5545 ICS output, and publishes local-first matter calendars for the MCP calendar tool."""

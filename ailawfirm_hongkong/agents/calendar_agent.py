@@ -1,5 +1,4 @@
-"""calendar_agent — wraps singapore_calendar_sync MCP tool.
-PROVENANCE: STRUCTURAL (no domain claim) + ADR-002 D4 (ICS primary)."""
+"""Calendar specialist wrapper for the Hong Kong brain; delegates to the legacy-named ``singapore_calendar_sync`` MCP function, whose public name is retained for compatibility while the tool manages the local-first matter ICS calendar."""
 
 from ailawfirm_hongkong.mcp_tools.calendar_sync import singapore_calendar_sync
 

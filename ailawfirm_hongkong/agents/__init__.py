@@ -1,0 +1,1 @@
+"""Seven thin specialist-wrapper modules for the Hong Kong AI Law Brain; the brain router imports these handlers by intent, and each wrapper delegates to a grounded core or MCP tool while keeping agent-facing return shapes small and predictable."""

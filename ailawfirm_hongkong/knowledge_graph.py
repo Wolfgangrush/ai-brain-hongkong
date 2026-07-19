@@ -43,7 +43,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 
-DEFAULT_KG_PATH = os.path.expanduser("~/.ailawfirm-singapore/knowledge_graph.sqlite3")
+DEFAULT_KG_PATH = os.path.expanduser("~/.ailawfirm-hongkong/knowledge_graph.sqlite3")
 
 
 class KnowledgeGraph:

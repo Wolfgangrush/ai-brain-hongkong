@@ -1,4 +1,4 @@
-"""Self-contained update module for ailawfirm-singapore.
+"""Self-contained update module for ailawfirm-hongkong.
 
 Exposes:
   REPO_URL                       upstream pip source
@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_URL = "git+https://github.com/Wolfgangrush/ai-law-firm-singapore.git"
+REPO_URL = "git+https://github.com/Wolfgangrush/ai-brain-hongkong.git"
 
 
 def cmd_update(args):

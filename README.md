@@ -2,7 +2,7 @@
 
 <img src="docs/banner.png" width="820"/>
 
-**A local-first practice brain for Hong Kong lawyers.**
+**A local-first terminal brain for Hong Kong solicitors and barristers.**
 
 Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
@@ -13,39 +13,36 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 </div>
 
+# AI Brain for Hong Kong Lawyers — SOLO edition
 
-# AI Brain for Hong Kong Lawyers
+> **Free practice OS for a Hong Kong solicitor or barrister. Terminal-native. Local-first by default. Cloud-LLM optional only behind a PII pseudonymisation gateway. MIT-licensed. Built on [MemPalace](https://github.com/MemPalace/mempalace).**
 
-> **Free practice OS for Hong Kong solicitors and barristers. Terminal-native. Local-first by default (Ollama + Qwen3 — nothing leaves your laptop). Cloud-LLM optional with the [Pseudonymisation Gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) sanitising PII before any prompt leaves the machine. Built by an Indian advocate, for the global solo bar.**
+**For qualified legal professionals only.** Hong Kong has a **split legal profession**. Solicitors are regulated by the Law Society of Hong Kong. Barristers are regulated by the Hong Kong Bar Association. This project is for Hong Kong solicitors and barristers using an open-source software assistant in their own work, and for supervised staff working under them. **If you are not a qualified legal professional, do not use this tool to produce client-facing legal work.** Read [DISCLAIMER.md](DISCLAIMER.md) before installation.
 
-**For qualified legal professionals only.** Intended for Hong Kong solicitors and barristers regulated under the split legal profession, in-house counsel working on Hong Kong-law matters, foreign lawyers working only within their permitted scope, or paralegals working under their supervision. Solicitors are regulated by the Law Society of Hong Kong; barristers are regulated by the Hong Kong Bar Association. **If you are not a qualified legal professional, do not use this tool to produce client-facing legal work.** Read [DISCLAIMER.md](DISCLAIMER.md) before installation.
-
-**Version:** 2.0.0 · **License:** MIT · **Publisher:** [wolfgang_rush](https://github.com/Wolfgangrush) — an Indian advocate (High Courts of India, India). NOT admitted in Hong Kong. This is a software publication for Hong Kong legal practitioners. · **Engine:** Built on [MemPalace](https://github.com/MemPalace/mempalace) (MIT)
-
-## 🆕 New in v2.0 — the terminal brain now works end-to-end
-
-Earlier the brain (classify → route → specialists) was not wired to the terminal and several agents were placeholders. **Now it is a working second brain you talk to:**
-
-| Command | What it does |
-|---|---|
-| `reception` | **"turn it on"** — greets you, checks every specialist is online, loads your retrospective memory |
-| `ask "<question>"` | one-shot — routes your question to the right specialist and answers |
-| `chat` | interactive session — keep asking; every line is routed for you (no commands to memorise) |
-| `recap` | what you did in past sessions (memory persists across runs) |
-
-Every specialist is **AI-backed** by whatever host you launch it under (Claude · GLM · Codex — it reads your `ANTHROPIC_*` environment), grounded on a deterministic engine so answers stay anchored to it. It runs under **any** host CLI — a `UserPromptSubmit` hook + `AGENTS.md` route every query through the brain instead of the model free-answering. Free public edition — no enterprise features.
-
+**Edition:** SOLO · **License:** MIT · **Publisher:** [wolfgang_rush](https://github.com/Wolfgangrush) — an Indian advocate (High Courts of India, India), **not admitted in Hong Kong**. This is a software publication for Hong Kong legal practitioners. · **Engine:** Built on [MemPalace](https://github.com/MemPalace/mempalace) (MIT)
 
 > ⚠️ **AI can make mistakes. Always verify the output.**
 >
-> This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
+> This software generates assistive drafts, summaries, routes, and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified Hong Kong practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
 
-> 🛡️ **Privacy primitive: PII pseudonymisation** via [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) (wolfgang_rush · MIT). This firm uses the Hong Kong jurisdiction patterns + Indian-diaspora overlay for cross-jurisdiction PII coverage. Open-source · zero runtime deps · session-scoped · in-memory only · never writes PII to disk.
+> 🛡️ **Privacy primitive: PII pseudonymisation before cloud AI.** The audited gateway pseudonymises client identifiers **BEFORE any cloud-AI call**, including validated Hong Kong Identity Card numbers, Hong Kong phone numbers, and Hong Kong neutral-citation case numbers. The gateway retains cross-jurisdiction identifiers for Hong Kong matters touching Singapore or India parties. Local mode remains the cleanest privacy posture: no cloud-AI call is made.
 
+> **🧠 AI Brain that LEARNS.** Every session can make the next one more useful. `/retrospective` saves what the firm learned at session end; `/wake` loads accumulated context the next time you start. Treat that memory as software assistance, not authority.
 
-> 🛡️ **Pseudonymisation coverage (v0.1.1):** The privacy gateway pseudonymises PII before any cloud-API call; any residue the scanner can't fully resolve is surfaced to you and audit-logged — you retain the final call (v0.3 honest-disclosure). Covers Hong Kong-native identifiers (HKID with check-digit validation · HK phone · HKD amounts · HKCFA/HKCA/HKCFI/HKDC case numbers) and Indian-diaspora identifiers (Aadhaar · PAN · GSTIN · IFSC · Indian phone). Generic patterns (email · names with honorifics · dates · case numbers) work cross-jurisdiction.
+---
 
-> **🧠 AI Brain that LEARNS.** Every session makes the next one smarter. Two built-in Claude Code skills power this: `/retrospective` saves what the firm learned at session end — every jurisdiction, statute, argument pattern, and procedural rule you touched is logged so the firm's knowledge compounds. `/wake` loads that accumulated context the next time you start, so you never begin from zero. The firm is your second brain, and it gets sharper with every case.
+## 🧭 What works today
+
+This is the SOLO terminal edition. You talk to it from the command line, or from a host CLI opened inside this repo.
+
+| Command | What it does |
+|---|---|
+| `ailawfirm-hongkong reception` | **"turn it on"** — greet, systems-check, and load retrospective memory |
+| `ailawfirm-hongkong ask "<question>"` | one-shot query routed through the brain |
+| `ailawfirm-hongkong chat` | interactive session; keep asking and the brain routes for you |
+| `ailawfirm-hongkong recap` | recent-session retrospective memory |
+
+Several specialist agents are **v0.1 skeletons**. Their structure is present, but substantive answers come from the connected LLM host and must be verified. This is software for a Hong Kong practitioner, not a substitute practitioner.
 
 ---
 
@@ -54,21 +51,57 @@ Every specialist is **AI-backed** by whatever host you launch it under (Claude �
 | Script | Language | Audience | Guide |
 |---|---|---|---|
 | English | **English** | v0.1 only · Working language | [GETTING_STARTED.md](GETTING_STARTED.md) |
-| 繁體中文 | **Traditional Chinese** | Deferred Hong Kong bilingual layer | (community PR welcome) |
+| 繁體中文 | **Traditional Chinese** | Deferred Hong Kong bilingual layer | [TRANSLATION_HELP_WANTED.md](TRANSLATION_HELP_WANTED.md) |
 
-> **Honest note:** v0.1 is English-only. Hong Kong law is bilingual; the Traditional Chinese layer is deferred and needs practitioner review before it is presented as authoritative. See [TRANSLATION_HELP_WANTED.md](TRANSLATION_HELP_WANTED.md).
+> **Honest note:** v0.1 is English-only. Hong Kong law is bilingual; Traditional Chinese is deferred and needs practitioner review before it is presented as authoritative.
+
+---
+
+## 📖 The Hong Kong law knowledge inside (v0.1 statute corpus)
+
+The `_statute_corpus/` folder contains an **18-digest Tier-1 Hong Kong statute corpus**. Every Chapter number below was cross-checked against Hong Kong e-Legislation (`elegislation.gov.hk`).
+
+These are **topic-level digests for orientation**. Section-text verification is pending final verification. They are **not legal advice**. Always verify against Hong Kong e-Legislation before relying on any proposition.
+
+Compact coverage:
+
+| Area | Coverage |
+|---|---|
+| Data protection & AI | Personal Data (Privacy) Ordinance (Cap. 486) + PCPD **"AI: Model Personal Data Protection Framework"** (2024) |
+| Contract | Sale of Goods Ordinance (Cap. 26) · Control of Exemption Clauses Ordinance (Cap. 71) · Misrepresentation Ordinance (Cap. 284) |
+| Companies | Companies Ordinance (Cap. 622) |
+| Criminal | Crimes Ordinance (Cap. 200) · Offences against the Person Ordinance (Cap. 212) · Theft Ordinance (Cap. 210). Hong Kong has no single penal code. |
+| Evidence | Evidence Ordinance (Cap. 8) |
+| Limitation | Limitation Ordinance (Cap. 347) |
+| Legal profession | Legal Practitioners Ordinance (Cap. 159) |
+| Probate & wills | Probate and Administration Ordinance (Cap. 10) · Wills Ordinance (Cap. 30) |
+| Family | Matrimonial Causes Ordinance (Cap. 179) · Matrimonial Proceedings and Property Ordinance (Cap. 192) |
+| Employment | Employment Ordinance (Cap. 57) |
+| Tort & premises | Tort overview + Occupiers Liability Ordinance (Cap. 314) |
+| Property | Conveyancing and Property Ordinance (Cap. 219) · Landlord and Tenant (Consolidation) Ordinance (Cap. 7). Hong Kong land is leasehold; no freehold. |
+| Insolvency | Companies (Winding Up and Miscellaneous Provisions) Ordinance (Cap. 32) · Bankruptcy Ordinance (Cap. 6) |
+| Mental health | Mental Health Ordinance (Cap. 136) |
+| Consumer | Trade Descriptions Ordinance (Cap. 362) · Unconscionable Contracts Ordinance (Cap. 458) |
+| Copyright | Copyright Ordinance (Cap. 528) |
+| Electronic transactions | Electronic Transactions Ordinance (Cap. 553) |
+| Arbitration | Arbitration Ordinance (Cap. 609) · HKIAC · UNCITRAL Model Law · HK-Mainland interim-measures arrangement as a signature Hong Kong arbitration advantage |
+
+Start at [_statute_corpus/INDEX.md](_statute_corpus/INDEX.md), then verify against `elegislation.gov.hk`.
 
 ---
 
 ## 💛 Why this exists
 
-> Hong Kong solo practitioners face a dense, split-profession operating environment:
-> - **Separate professional branches** — solicitors regulated by the Law Society of Hong Kong; barristers regulated by the Hong Kong Bar Association
-> - **Courts and forums** spanning the Court of Final Appeal, High Court, District Court, Magistrates' Courts, specialist tribunals, and HKIAC-seated arbitration
-> - **Privacy and conduct duties** under the PDPO, PCPD guidance, solicitor conduct materials, barrister conduct materials, and client-money rules where applicable
-> - **Bilingual law** — v0.1 is English-only and must be verified against Hong Kong e-Legislation
+Hong Kong solo practitioners face a dense, split-profession operating environment:
 
-Large firms have teams to navigate this complexity. Solo solicitors and barristers do not. We built this so a Hong Kong legal practitioner can have a second brain that costs **HK$0 forever**, runs locally by default (Ollama + Qwen3), and supports professional confidentiality and PDPO-aware privacy hygiene at the architecture layer — either by absence of transmission (local mode) or by Pseudonymisation Gateway sanitisation (cloud mode, with any cross-border data-transfer obligations remaining YOUR responsibility). Honest about its limitations throughout.
+- **Separate professional branches** — solicitors regulated by the Law Society of Hong Kong; barristers regulated by the Hong Kong Bar Association.
+- **Courts, forums, and arbitration** — ordinary courts, specialist forums, and HKIAC-seated arbitration.
+- **Privacy and conduct duties** — PDPO, PCPD guidance, solicitor and barrister conduct materials, and client-money rules where applicable.
+- **Principle-based data protection** — the PDPO does **not** impose a mandatory general breach-notification regime, unlike some jurisdictions.
+- **Bilingual law** — v0.1 is English-only and must be verified against Hong Kong e-Legislation.
+- **Leasehold land** — Hong Kong land is leasehold; do not import freehold assumptions from other jurisdictions.
+
+Large firms have teams to navigate this complexity. Solo solicitors and barristers do not. This project exists so a Hong Kong legal practitioner can run a local-first second brain in the terminal, keep control of matter data, and use cloud AI only behind an audited pseudonymisation layer when the practitioner decides that is appropriate.
 
 ---
 
@@ -76,14 +109,14 @@ Large firms have teams to navigate this complexity. Solo solicitors and barriste
 
 | # | Specialist | What they do for you |
 |---|---|---|
-| 🧠 | **The Receptionist (brain)** | Listens to what you say. Figures out who you need. Calls the right specialist. You never memorize commands. |
-| 📂 | **The Matter Manager** | Holds every active case file — parties, prayers, hearings, orders, draft state. Open court · context comes back instantly. |
-| 📜 | **The Citation Clerk** | Parses Hong Kong citations — HKCFA · HKCA · HKCFI · HKDC · HKFC · HKLRD · HKC · HKCFAR. No more eyeballing whether `[2023] HKCFI 1234` is well-formed at 11:48 PM. |
-| 🏛️ | **The Court Registrar** | Knows the Hong Kong court hierarchy: Court of Final Appeal · High Court (Court of Appeal + Court of First Instance) · District Court · Magistrates' Courts · specialist forums. Court details remain topic-level and must be verified before reliance. |
-| ✍️ | **The Drafting Assistant** | Points to Hong Kong drafting scaffolds and templates where present. Each template should carry a `PROVENANCE: CITED:_research/` header; verify any procedural claim against current Hong Kong court rules and practice materials before filing. |
-| 📚 | **The Statute Corpus** | 18 Hong Kong digests live in [`_statute_corpus/`](_statute_corpus/): PDPO Cap. 486 · Contract/Sale of Goods/Exemption Clauses/Misrepresentation · Companies Cap. 622 · Crimes/OAPO/Theft · Evidence Cap. 8 · Limitation Cap. 347 · Legal Practitioners Cap. 159 · Probate/Wills · Matrimonial Causes Cap. 179 and Matrimonial Proceedings and Property Cap. 192 · Employment Cap. 57 · Tort/Occupiers Liability · Property/Land · Insolvency · Mental Health · Consumer Protection · Copyright Cap. 528 · Electronic Transactions Cap. 553 · Arbitration Cap. 609. Topic-level depth for v0.1; verify against Hong Kong e-Legislation. |
-| 🛡️ | **The Compliance Officer** | Flags publicity, confidentiality, client-money, PDPO, AML/KYC, and conduct-risk issues using Hong Kong solicitor and barrister conduct materials: the Hong Kong Solicitors' Guide to Professional Conduct and the Solicitors' Practice Promotion Code (Law Society), and the Code of Conduct of the Bar (Bar Association). |
-| 📅 | **The Calendar Sync** | ICS feed sync to iPhone Calendar / Google Calendar / Outlook — no third-party API, no data processor. code-aliased summary line (lock-screen safe) · full matter detail in event body (hidden until tap). Timezone HKT (UTC+8, no DST). |
+| 🧠 | **The Receptionist (brain)** | Listens to what you say, classifies the request, and routes it to the right specialist. |
+| 📂 | **The Matter Manager** | Holds active matter context locally: parties, prayers, hearings, orders, and draft state where present. |
+| 📜 | **The Citation Clerk** | Parses Hong Kong citations and neutral-citation case numbers. The PII gateway covers all 12 Practice Direction 5.5 court codes. |
+| 🏛️ | **The Court Registrar** | Helps orient court/forum questions at topic level. Court details must be verified before reliance. |
+| ✍️ | **The Drafting Assistant** | Points to drafting scaffolds and templates where present. Verify every procedural claim against current Hong Kong materials before filing. |
+| 📚 | **The Statute Corpus** | Exposes the 18 topic-level Hong Kong statute digests in [`_statute_corpus/`](_statute_corpus/). |
+| 🛡️ | **The Compliance Officer** | Flags conduct, confidentiality, client-money, PDPO, AML/KYC, and related risk categories for practitioner review. |
+| 📅 | **The Calendar Sync** | Generates ICS feeds for iPhone Calendar, Google Calendar, or Outlook. HKT is UTC+8 with no DST. |
 
 ---
 
@@ -93,59 +126,45 @@ Large firms have teams to navigate this complexity. Solo solicitors and barriste
 
 | OS | Guide |
 |---|---|
-| 🍎 **Mac** | Standard Python install (Terminal) |
+| 🍎 **Mac** | Standard Python install in Terminal |
 | 🐧 **Linux** | Same commands as Mac |
 | 🪟 **Windows** | PowerShell · same install flow |
 
-### Step 2 — Install Python (one-time) + the tool
+### Step 2 — Install Python once, then install the tool
 
 ```bash
 pip install git+https://github.com/Wolfgangrush/ai-brain-hongkong.git
 ```
 
-### Step 3 — Connect an AI brain (ONE COMMAND)
+After installation, the command you use is:
 
 ```bash
-python3 -m ailawfirm_hongkong connect-local
+ailawfirm-hongkong
 ```
 
-This single command:
-1. Detects if Ollama is installed; if not, prints platform-specific install instructions
-2. Detects your laptop's RAM
-3. Recommends and downloads the right Qwen3 model (14b for 16GB+ · 7b for 8GB · 1.7b for older laptops)
-4. Writes config so all subsequent calls route to local Ollama
-5. Runs a smoke test to confirm local connectivity
+### Step 3 — Connect a local AI brain
 
-After this, **no queries leave your laptop**.
+```bash
+ailawfirm-hongkong connect-local
+```
 
-Three honest model options — see [MODEL_SETUP.md](MODEL_SETUP.md):
-
-| Choice | Cost | Privacy | Best for |
-|---|---|---|---|
-| 🥇 **Local Ollama + Qwen3** | HK$0 forever | Best privacy posture — nothing leaves your laptop | **Client matters · professional-confidentiality work · PDPO-sensitive work · use this tier when zero cross-border data flow is required** |
-| 🥈 **DeepSeek API** | ~HK$15-40/mo | Pseudonymisation Gateway sanitises HKID/HK case references/Aadhaar + names before transmission, but cloud processing may still create data-transfer obligations | Non-client work · public-law research · drafting templates |
-| 🥉 **Claude / Gemini API** | ~HK$200-625/mo | Gateway sanitises before transmission; you still need to verify the vendor terms and your own PDPO/professional-conduct posture | Heavy daily users with documented client, confidentiality, and privacy basis for cloud use. |
+Local mode is the preferred privacy posture for client matters because no query is sent to a cloud-AI provider.
 
 ### Step 4 — Run
 
-**▶ Quickstart — the commands that now work:**
 ```bash
-python3 -m ailawfirm_hongkong reception                 # turn it on: greeting + systems check + memory
-python3 -m ailawfirm_hongkong ask "validate a case citation"
-python3 -m ailawfirm_hongkong ask "which court has jurisdiction over my matter"
-python3 -m ailawfirm_hongkong chat                      # interactive — type anything, it routes for you
-python3 -m ailawfirm_hongkong recap                     # what you did last time
-```
-Inside a host CLI (Claude / GLM / Codex) opened in this folder, just say **"turn it on"** — the receptionist greets you and routes everything through the brain.
-
-
-```bash
-python3 -m ailawfirm_hongkong
+ailawfirm-hongkong reception
+ailawfirm-hongkong ask "validate [2023] HKCFI 1234"
+ailawfirm-hongkong ask "which court has jurisdiction over my matter"
+ailawfirm-hongkong chat
+ailawfirm-hongkong recap
 ```
 
-Sample commands:
+Inside a host CLI opened in this folder, just say **"turn it on"**. The repository rules route substantive legal queries through the brain.
 
-```
+Sample prompts:
+
+```text
 > tell me about HKIAC-seated arbitration
 > validate [2023] HKCFI 1234
 > check this post: "Award-winning Hong Kong litigator"
@@ -160,196 +179,84 @@ Sample commands:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-only state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm_hongkong/`. Never uploaded by the tool. Never synced to a third-party cloud by the tool. No telemetry. No "anonymous usage statistics." The publisher operates zero infrastructure and cannot access this folder. Verifiable via `grep -ri "telemetry\|analytics\|requests.post\|urlopen" ailawfirm_hongkong/` — should return only user-initiated cloud-LLM calls.
+**(1) Local-first state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm_hongkong/`. The tool is local-first, runs in the terminal, and is built so the publisher operates no first-party cloud service for your matters.
 
-**(2) LLM backend — you choose.** The default `connect-local` command configures Ollama + Qwen3 to run the language model on your laptop. If you opt into a cloud-LLM tier (DeepSeek / Claude / Gemini) for quality reasons, see the tier table above for cost + privacy trade-offs.
+**(2) LLM backend — you choose.** Local mode keeps prompts on your machine. Cloud mode is optional and should be a deliberate practitioner decision.
 
-**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.ailawfirm_hongkong/config.json`, the internalised `PseudonymisationGateway` (source: `ailawfirm_hongkong/pseudonymisation.py`) automatically substitutes real names, government IDs (HKID with check-digit validation · Aadhaar for Indian-diaspora matters), contact identifiers (phone · email), and case references (HKCFA · HKCA · HKCFI · HKDC numbers) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
+**(3) Pseudonymisation Gateway — audited pre-cloud barrier.** When cloud mode is used, the gateway pseudonymises client identifiers **BEFORE any cloud-AI call**. It covers:
 
-**PDPO and cloud mode.** Gateway sanitisation is a technical privacy safeguard, but it does NOT discharge your obligations under the Personal Data (Privacy) Ordinance (Cap. 486), PCPD guidance, or professional-conduct duties. Document the basis in your audit log before invoking cloud mode for client work.
+- Hong Kong Identity Card numbers validated with the official mod-11 check-digit algorithm.
+- Hong Kong phone numbers.
+- Hong Kong neutral-citation case numbers across all 12 Practice Direction 5.5 court codes: `HKCFA`, `HKCA`, `HKCFI`, `HKDC`, `HKFC`, `HKMagC`, `HKLdT`, `HKLaT`, `HKCT`, `HKCrC`, `HKSCT`, `HKOAT`.
+- Cross-jurisdiction identifiers retained for Hong Kong matters touching Singapore or India parties.
 
-**Professional confidentiality** applies in either configuration. Gateway sanitisation in cloud mode supports your confidentiality posture but does not displace it.
+The gateway was adversarially audited against Practice Direction 5.5 and published HKID vectors. The package ships with **152 passing tests**.
 
-The Compliance Officer agent flags Hong Kong conduct, privacy, client-money, and AML/KYC risk categories based on matter context. Treat those flags as prompts for practitioner verification, not legal advice.
+**PDPO and cloud mode.** Gateway pseudonymisation is a technical privacy safeguard. It does **not** discharge your obligations under the Personal Data (Privacy) Ordinance (Cap. 486), PCPD guidance, or professional-conduct duties. The PDPO is principle-based and has **no mandatory general breach-notification regime**. You remain responsible for your data-use decision, client instructions, professional duties, and verification.
 
-The wedge: many cloud-AI legal tools send raw client PII to the LLM by default. wolfgang_rush AI Brain — Hong Kong ships Ollama-first AND ships the Gateway as the privacy primitive that narrows the gap when you choose cloud mode for quality reasons — while remaining honest that PDPO, professional-conduct, and sectoral obligations remain yours to execute.
+**Professional confidentiality** applies in every configuration. Gateway pseudonymisation supports your confidentiality posture in cloud mode but does not replace practitioner judgment.
 
-### What goes to the API provider during each query
-
-Each time the firm reasons about a matter, the following are sent to your chosen API provider:
-- Your prompt (the question or instruction)
-- Relevant context the firm pulls from your local matter folder (current draft state, recent orders, citations being verified)
-
-Your full matter history, audit logs, and unrelated cases are NOT sent. The firm sends the minimum context needed to answer the current question.
-
-### What API providers contractually guarantee
-
-| Provider | Trains on your data? | Retention | Source |
-|---|---|---|---|
-| **Claude API** (Anthropic) | ❌ No — Commercial Services data is not used for training | ~30 days for safety/abuse review (Zero Data Retention available on enterprise contract) | [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy) · [Commercial Terms](https://www.anthropic.com/legal/commercial-terms) |
-| **OpenAI API** (GPT-4) | ❌ No — API data not used for training since March 2023 | ~30 days for abuse review (ZDR available) | [OpenAI API Data Usage Policies](https://openai.com/policies/api-data-usage-policies) |
-| **Gemini API (paid via Vertex AI)** | ❌ No — paid-tier API data not used for training | Per Google Cloud contract | [Vertex AI data governance](https://cloud.google.com/vertex-ai/docs/general/data-governance) |
-| **Gemini Free Tier** | ⚠️ **YES — Google AI uses free-tier prompts to improve products** | — | [Google AI Studio terms](https://ai.google.dev/gemini-api/terms) — **DO NOT use free-tier Gemini for confidential client matters.** |
-| **DeepSeek V4 Pro API** | ❌ No — per DeepSeek API terms, inputs/outputs not used for model training | Retention policy less documented than OpenAI/Anthropic; verify for matter sensitivity | [DeepSeek API ToS](https://platform.deepseek.com/api-docs/legal) · **Note:** provider is China-based; consider jurisdictional data-residency requirements |
-
-### What that does NOT mean — solicitor's residual risk
-
-Even though API data is not used for training:
-
-1. **Data IS in transit** during each query — it passes through the provider's infrastructure
-2. **Brief logging retention** (typically 30 days) means the provider holds the data for that window
-3. **Lawful access requests** — a subpoena, lawful intercept warrant, PDPO data-access request, or provider security incident could expose data during the retention window
-4. **Provider-side breach risk** — however small, it exists
-
-This is fundamentally different from local-LLM mode (where no data leaves your machine, ever, period). The `connect-local` command already configures Ollama + Qwen3 as the v0.1 default — solicitors handling confidential, privileged, or special-category data should stay in local-LLM mode for that work. The cloud-LLM tier exists for non-confidential research, public-law analysis, and template scaffolding where contractual no-training is a sufficient safeguard.
-
-### Solicitor's decision
-
-If your matter is:
-- **General commercial / corporate / contract drafting** → Claude / OpenAI / paid Gemini API are appropriate. Contractual no-training protections are strong. Audit logs are local.
-- **Legal-privileged client communication / privileged litigation strategy** → Evaluate against Hong Kong solicitor or barrister conduct rules and client instructions. Document the choice in your audit log.
-- **PDPO-sensitive data / health / criminal record / political opinion** → Stay in `connect-local` (Ollama + Qwen3) mode. Do not opt into any cloud-LLM tier for these matters; do not use free-tier Gemini.
-- **State secrets / classified material / under-seal court orders** → Stay in `connect-local` (Ollama + Qwen3) mode. For physically air-gapped networks where the pip-install / model-download / auto-update paths are also prohibited, await the v0.3+ signed offline-install bundle below.
-
-The firm's audit log captures every API call (timestamp, agent, prompt-summary, output-summary) at `~/.ailawfirm_hongkong/audit_logs/`. Logs never leave your machine. They are your professional-conduct compliance trail.
-
-### v0.3+ roadmap
-
-> What v0.1 already ships: (a) local-LLM default via `connect-local` (Ollama + Qwen3 — nothing leaves your laptop in local mode), (b) configurable cloud-LLM tier covering Claude / OpenAI / paid Gemini / DeepSeek, (c) Pseudonymisation Gateway sanitising PII before any cloud-LLM call, and (d) no first-party telemetry. The items below extend the floor — they are not a future replacement for what is already shipped.
-
-- **Signed offline-install bundle** — the `pip install` path currently touches PyPI and the Ollama model registry; v0.3+ ships a signed offline-installable archive with the Qwen3 model pre-bundled, removing the last network-touch point even at install time. For solicitors on physically air-gapped networks (under-seal court matter rooms, state-secret-clearance environments).
-- **In-firm LLM tenant adapter** — drop-in config for Azure OpenAI / private Vertex / on-prem vLLM endpoints. Distinct from the today-shipped public-API cloud-LLM tier; targets solicitors whose firm already provisions LLM infrastructure under its own DPA.
-- **Expanded local-model surface** — Llama 3.3 70B / Qwen 2.5 72B / DeepSeek V4 Pro (open-weights via Ollama), for solicitors with larger laptops who want better-than-Qwen3-14b local reasoning.
-
-Tracked at: [drafting-agents-core issues](https://github.com/Wolfgangrush/drafting-agents-core/issues).
-
----
-
-## Recent fixes
-
-- Unified the ChromaDB collection name across the MCP server and the CLI / search paths — drawers filed via MCP are now findable from the CLI, and vice-versa (the canonical name lives in `BrainConfig().collection_name`).
-- Removed dead code: `KnowledgeGraph.seed_from_entity_facts` (referenced a non-existent `fact_checker.py` and was never called) and a no-op `signal_categories - {"pronoun"}` line in `entity_detector.py`.
-- Consolidated two duplicate stop-word sets (`entity_detector.STOPWORDS` and `dialect._STOP_WORDS`) into a single shared module (`ailawfirm_hongkong/stopwords.py`) imported by both; `mcp_server.py` now logs a warning on metadata-aggregation failures instead of swallowing them.
-
----
-
-**No agenda · no telemetry · no cloud-default · MIT licensed · HK$0 forever.**
-
-**Hong Kong professional-conduct awareness is built into the tool's audit + transparency-gate architecture.** The solicitor or barrister remains professionally responsible for every output. The firm is a force-multiplier, not a substitute for judgment.
+The Compliance Officer flags Hong Kong conduct, privacy, client-money, AML/KYC, and related risk categories based on matter context. Treat those flags as prompts for practitioner verification, not legal advice.
 
 ---
 
 ## 📁 Where your data lives
 
-```
-~/.ailawfirm_hongkong/              ← Mac/Linux
+```text
+~/.ailawfirm_hongkong/                  ← Mac/Linux
 C:\Users\YourName\.ailawfirm_hongkong\  ← Windows
-├── palace/                          ← all matter/client/citation memory (ChromaDB)
-├── config.json                      ← your settings (AI provider · timezone · prefs)
-├── calendars/                       ← generated .ics feeds for iPhone/Outlook subscribe
-└── people_map.json                  ← optional client alias system (lock-screen safety)
+├── palace/                             ← matter/client/citation memory
+├── config.json                         ← settings
+├── calendars/                          ← generated .ics feeds
+└── people_map.json                     ← optional client alias system
 ```
 
-Copy this folder to a USB drive · OneDrive · iCloud Drive · Dropbox = complete backup of your practice in 5 seconds.
+Copy this folder to your chosen backup location if you want a portable backup of the local practice brain.
 
 ---
 
 ## 🔄 How to update your firm
 
-When a new version of AI Brain — Hong Kong is published, you pull it in with **one command**. Your matter data + your project-root `CLAUDE.md` are **never touched** — only the firm's installed code, skills, and prompts refresh.
+When a new version of AI Brain — Hong Kong is published, update with one command:
 
-### Path 1 — Plain terminal
-
-```
-python3 -m ailawfirm_hongkong update
+```bash
+ailawfirm-hongkong update
 ```
 
-Under the hood this should run an upgrade from the Hong Kong repository. After it finishes, restart any open `ailawfirm_hongkong` session so the new skills + prompts load.
+Under the hood this should pull from the Hong Kong repository at:
 
-### Path 2 — Inside Claude Code
-
-Type:
-
-```
-/update
+```text
+https://github.com/Wolfgangrush/ai-brain-hongkong
 ```
 
-Claude runs the same command for you and reports the result.
-
-### Path 3 — Inside Gemini CLI
-
-Type:
-
-```
-/update
-```
-
-Same outcome — Gemini calls `python3 -m ailawfirm_hongkong update` for you.
+After it finishes, restart any open `ailawfirm-hongkong` session so the new skills and prompts load.
 
 ### When to update
 
-- **The publisher tells you** a new version is out → update.
-- **Monthly hygiene** → update once a month so you stay current on skills + bug fixes.
-- **After hitting a bug** → first thing to try is updating, in case it is already fixed upstream.
+- **The publisher tells you** a new version is out.
+- **Monthly hygiene** — update once a month so you stay current on skills and bug fixes.
+- **After hitting a bug** — first thing to try is updating, in case it is already fixed upstream.
 
-### What does NOT update (by design)
+### What does NOT update by design
 
-- Your matter folders (`~/Desktop/<your-firm>/<matter>/...`)
-- Your project-root `CLAUDE.md` (your customisations always win)
-- Your `~/.ailawfirm_hongkong/` config + palace data
-- Your chosen AI model setup (Ollama · DeepSeek · Claude · Gemini)
+- Your matter folders.
+- Your local `CLAUDE.md` customisations, where present.
+- Your `~/.ailawfirm_hongkong/` config and palace data.
+- Your chosen AI model setup.
 
-Only the firm's installed Python code, skills, and template files refresh. Your practice is unaffected.
-
-### One catch — existing users + new template rules
-
-If a new version updates the template `CLAUDE.md` (the firm's standing rules), your project-root `CLAUDE.md` is preserved because your customisations always win. To see what changed in the template after an update:
-
-```
-diff CLAUDE.md "$(python3 -c 'import ailawfirm_hongkong, os; print(os.path.join(os.path.dirname(ailawfirm_hongkong.__file__), "templates/CLAUDE.md"))')"
-```
-
-Review the diff and merge what you want into your own `CLAUDE.md`.
+Only the installed code, skills, and template files refresh. Your practice data is not replaced by an update.
 
 ---
 
 ## 🛤️ Roadmap (honest)
 
-> 🙏 **Honest note on timelines:** Solo-author OSS · ships as time permits · v0.2 / v0.3 / v0.4+ targets are indicative, not committed dates. Open an issue if a specific feature on a specific timeline matters to your work.
+> 🙏 **Honest note on timelines:** Solo-author OSS. Ships as time permits. Roadmap items are indicative, not promised dates. Open an issue if a specific feature matters to your work.
 
-
-
-- **v0.1.0** *(shipped)* — bootstrap: architecture, brain layer with 10-intent classifier, 7 specialist agents, working MCP tools (court · citation · calendar), connect-local one-command CLI, **18 Hong Kong statute digests** in `_statute_corpus/` (topic-level), Legal Practitioners Ordinance / PDPO / Hong Kong citation coverage, Pseudonymisation Gateway privacy primitive wired in, and documented PII-sweep discipline.
-- **v0.2 — knowledge layer** — drafting templates and deeper Hong Kong practice materials are maintained as cited software scaffolds, not legal advice. Verify any procedural step against current Hong Kong court rules, practice directions, and Hong Kong e-Legislation.
-- **v0.3** *(following milestone)* — **firm mode** for multi-practitioner practices · role/permission · matter assignment · conflict-check · solicitor client-account ledger support where applicable.
-- **v0.4+** — Hong Kong e-Legislation / Open Judgments cross-reference · Apple EventKit native integration · CalDAV bidirectional sync · property-conveyancing templates · trusts + estate planning · tax-controversy templates · sectoral specialisms.
-
-Sister jurisdictions on the same architecture include India · UK · Australia · Dubai-DIFC · EU · USA · Singapore — each as its own MIT-licensed repo.
-
----
-
-## 🌐 Family Status (honest · cross-firm)
-
-The wolfgang_rush AI Brain family ships across multiple jurisdictions. Honest status of the legal-knowledge layer (statute corpus + drafting data) per firm:
-
-| Firm | Statute corpus | Drafting corpus | Shared agents | GitHub |
-|------|---|---|---|---|
-| 🇮🇳 **India** | Native knowledge base · maintainer-curated | wolfgang_rush plugins (14 Indian-litigation plugins · separate stack) | Not applicable — Indian-specific | ✅ LIVE |
-| 🇪🇺 **EU** | ✅ 11 statutes · 8/8 Tier-1 | ✅ **56 templates** · litigation + commercial complete (v0.2 closed 2026-05-28) | ✅ Migrated | ✅ LIVE |
-| 🇦🇺 **Australia** | ✅ 13 Tier-1 statute digests + 39 research files | ✅ **79 templates** · litigation + commercial + tribunal complete (v0.2 closed 2026-05-28) | ✅ Migrated | ✅ LIVE |
-| 🇦🇪 **Dubai-DIFC** | ✅ 24 statute digests · dual-track (15 DIFC + 9 Mainland UAE Federal) · v0.2 closed 2026-05-29 | ✅ **81 templates** · dual-track DIFC + Mainland · litigation + commercial + tribunal complete (v0.2 closed 2026-05-28) | ✅ Migrated | ✅ LIVE |
-| **Singapore** | ✅ 17 statute digests Tier-1 | ✅ **55 templates + 6 scaffolds** · litigation + commercial + regulatory complete (v0.2 closed 2026-05-28) | ✅ Migrated | ✅ LIVE |
-| **Hong Kong** | ✅ 18 statute digests Tier-1 | Topic-level Hong Kong scaffolds and templates under review | ✅ Migrated | ✅ LIVE |
-| 🇬🇧 **UK** | ✅ 10 statute digests Tier-1 | ✅ **107 templates** · litigation + commercial + Tier-3 specialist + procedural anchors complete (v0.2 closed 2026-05-28) | ✅ Migrated | ✅ LIVE |
-| 🇺🇸 **USA** | ✅ 23 federal-first Tier-1 statute digests | ✅ **89 templates** · all 13 litigation categories + commercial + corporate complete (v0.2 closed 2026-05-29) | ✅ Migrated | ✅ LIVE |
-
-**Plus:**
-- **AI Startup Firm — India v0.1** (legal-ops brain for founders)
-- **GC In-House Brain** (multi-jurisdictional, 8 modules — 3 live · 5 shipping v0.2+)
-
-Both share the same `drafting-agents-core` architecture pattern.
-
-All firms migrated to the central [drafting-agents-core](https://github.com/Wolfgangrush/drafting-agents-core) agent library on 2026-05-20 (Path B-Lite) — single source of truth for the agent layer; jurisdictional knowledge stays per-firm.
+- **v0.1 shipped** — SOLO terminal front desk, local-first architecture, connected brain commands, PII pseudonymisation gateway, 18 topic-level Hong Kong statute digests, English-only working layer, and v0.1 specialist skeletons.
+- **Knowledge verification** — section-text verification for the statute corpus is still pending final verification against Hong Kong e-Legislation.
+- **Traditional Chinese** — deferred until practitioner-reviewed bilingual coverage is available.
+- **Specialists** — several specialist agents remain v0.1 skeletons whose substantive answers come from the connected LLM host and require verification.
+- **Drafting layer** — Hong Kong drafting scaffolds should remain cited software scaffolds, not legal advice.
 
 ---
 
@@ -357,25 +264,25 @@ All firms migrated to the central [drafting-agents-core](https://github.com/Wolf
 
 | File | What it covers |
 |---|---|
-| [GETTING_STARTED.md](GETTING_STARTED.md) | Layman-friendly 30-minute tour |
-| [DISCLAIMER.md](DISCLAIMER.md) | Full legal disclaimer · Hong Kong professional-conduct positioning · PDPO data-user analysis · UPL exclusion |
-| [NO_PII_NO_DATA.md](NO_PII_NO_DATA.md) | Zero-collection architecture · PDPO and cloud-mode data-transfer analysis |
+| [GETTING_STARTED.md](GETTING_STARTED.md) | 30-minute tour |
+| [DISCLAIMER.md](DISCLAIMER.md) | Legal disclaimer · Hong Kong professional-conduct positioning · PDPO positioning · publisher status |
+| [NO_PII_NO_DATA.md](NO_PII_NO_DATA.md) | Zero-collection architecture · cloud-mode privacy analysis |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting · coordinated disclosure · security hygiene |
-| [MODEL_SETUP.md](MODEL_SETUP.md) | Honest privacy table · local vs cloud · third-party CLI tool warning |
-| [SCOPE.md](SCOPE.md) | What's in v0.1, what's not, falsification rules |
-| [KNOWLEDGE_PROVENANCE.md](KNOWLEDGE_PROVENANCE.md) | Every domain claim's source (CITED:<research-file>) |
-| [_statute_corpus/INDEX.md](_statute_corpus/INDEX.md) | Statute corpus index — 18 Hong Kong digests + coverage map + v0.2 backlog |
-| [_statute_corpus/_STATUTE_CORPUS_SUMMARY.md](_statute_corpus/_STATUTE_CORPUS_SUMMARY.md) | Corpus summary — authoritative sources used · currency warnings · gaps |
-| [examples/drafting/README.md](examples/drafting/README.md) | Drafting scaffolds README + discipline notes |
-| [BLOCKERS.md](BLOCKERS.md) | Known limitations + v0.2 backlog (8 tracked items) |
-| [AUDIT_v0.1.md](AUDIT_v0.1.md) | LEGAL_EXPOSURE_PLAYBOOK §4 Pre-Ship Checklist run |
+| [MODEL_SETUP.md](MODEL_SETUP.md) | Local vs cloud setup |
+| [SCOPE.md](SCOPE.md) | What's in v0.1 and what's not |
+| [KNOWLEDGE_PROVENANCE.md](KNOWLEDGE_PROVENANCE.md) | Domain-claim provenance discipline |
+| [_statute_corpus/INDEX.md](_statute_corpus/INDEX.md) | 18-digest Hong Kong statute corpus index |
+| [_statute_corpus/_STATUTE_CORPUS_SUMMARY.md](_statute_corpus/_STATUTE_CORPUS_SUMMARY.md) | Corpus summary and currency warnings |
+| [examples/drafting/README.md](examples/drafting/README.md) | Drafting scaffolds README |
+| [BLOCKERS.md](BLOCKERS.md) | Known limitations and backlog |
+| [AUDIT_v0.1.md](AUDIT_v0.1.md) | Pre-ship checklist run |
 | [PII_SCAN_v0.1.md](PII_SCAN_v0.1.md) | PII firewall sweep record |
 
 ---
 
 ## 🙏 Credits
 
-- **Engine — all architectural credit:** [MemPalace](https://github.com/MemPalace/mempalace) — the highest-scoring open-source AI memory system ever benchmarked (96.6% LongMemEval R@5), MIT-licensed. Downstream fork of MemPalace 3.0.0. All architectural credit to the MemPalace Contributors.
+- **Engine — architectural credit:** [MemPalace](https://github.com/MemPalace/mempalace), MIT-licensed. Downstream fork of MemPalace 3.0.0. All architectural credit to the MemPalace Contributors.
 - **Publisher:** [wolfgang_rush](https://github.com/Wolfgangrush) — an Indian advocate (High Courts of India, India). MIT-licensed legal-tech publisher.
 - **Inspired by:** every Hong Kong solicitor or barrister doing serious practice work without large-firm support.
 
@@ -383,9 +290,9 @@ All firms migrated to the central [drafting-agents-core](https://github.com/Wolf
 
 ## ⚠️ Disclaimer
 
-This tool helps you organize your practice. It does **NOT** give legal advice. It does **NOT** replace your professional judgment. It does **NOT** solicit work on your behalf. Hong Kong professional-conduct risk flagging is built in but **YOU** remain responsible for compliance with all applicable solicitor or barrister conduct rules, the PDPO, AML/CTF duties, and client-money rules.
+This tool helps you organize your practice. It does **NOT** give legal advice. It does **NOT** replace your professional judgment. It does **NOT** solicit work on your behalf. Hong Kong professional-conduct risk flagging is built in, but **YOU** remain responsible for compliance with all applicable solicitor or barrister conduct rules, the PDPO, AML/CTF duties, and client-money rules.
 
-The publisher is not admitted in Hong Kong. The publisher does not offer legal services in Hong Kong. This is a software publication under the MIT License.
+The publisher is not admitted in Hong Kong. The publisher does not offer legal services in Hong Kong. This is an open-source software publication under the MIT License for Hong Kong practitioners' own use.
 
 Ships AS-IS without warranty. See [LICENSE](LICENSE).
 

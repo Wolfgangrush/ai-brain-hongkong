@@ -17,10 +17,10 @@ Tell the advocate:
 
 > 🔄 I'm about to run:
 >
->     ailawfirm-singapore update
+>     ailawfirm-hongkong update
 >
 > This pulls the latest firm code, skills, and prompts from the upstream repository:
-> https://github.com/Wolfgangrush/ai-law-firm-singapore
+> https://github.com/Wolfgangrush/ai-brain-hongkong
 >
 > Your matter data + your project root CLAUDE.md will NOT be touched. Only the firm's internal code/skills/prompts get refreshed.
 >
@@ -30,7 +30,7 @@ If the advocate says no — STOP. Do nothing.
 
 ## Step 2 — Run the update
 
-!{ailawfirm-singapore update}
+!{ailawfirm-hongkong update}
 
 ## Step 3 — Report the result
 
@@ -38,17 +38,17 @@ If exit code is 0:
 
 > ✅ Firm updated. To see what's new, run:
 >
->     ailawfirm-singapore status
+>     ailawfirm-hongkong status
 
 If non-zero:
 
 > ❌ Update failed. Try the manual command:
 >
->     pip install --upgrade git+https://github.com/Wolfgangrush/ai-law-firm-singapore.git
+>     pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-hongkong.git
 >
 > Common causes: no internet, pip permissions, virtual environment not activated.
 
 ## Step 4 — Suggest restart
 
-After a successful update, tell the advocate to close any open `ailawfirm-singapore` sessions and re-launch so the new skills + prompts load.
+After a successful update, tell the advocate to close any open `ailawfirm-hongkong` sessions and re-launch so the new skills + prompts load.
 """

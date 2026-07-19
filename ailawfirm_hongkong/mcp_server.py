@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Brain MCP Server — read/write palace access for Claude Code
-================================================================
+Hong Kong AI Law Brain MCP server — exposes read/write palace access plus the Hong Kong court, citation, and calendar tools to Claude Code-compatible MCP clients.
+
 Install: claude mcp add brain -- python /path/to/mcp_server.py
 
 Tools (read):
@@ -740,7 +740,7 @@ TOOLS = {
         "handler": tool_hongkong_citation_validator,
     },
     "singapore_calendar_sync": {
-        "description": "Calendar sync — manage the Singapore solo practice calendar. Commands: 'add <fields>' to add an event, 'sync' to write .ics and publish, 'list' to see events, 'clear' to reset. v0.1 ICS feed only (no bidirectional sync).",
+        "description": "Calendar sync — manage the Hong Kong solo practice calendar. Legacy tool name retained for compatibility. Commands: 'add <fields>' to add an event, 'sync' to write .ics and publish, 'list' to see events, 'clear' to reset. v0.1 ICS feed only (no bidirectional sync).",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -768,7 +768,7 @@ def handle_request(request):
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "ailawfirm-singapore", "version": "0.1.0"},
+                "serverInfo": {"name": "ailawfirm-hongkong", "version": "0.1.0"},
             },
         }
     elif method == "notifications/initialized":

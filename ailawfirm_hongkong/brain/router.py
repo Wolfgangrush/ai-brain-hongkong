@@ -1,4 +1,4 @@
-"""Brain router."""
+"""Central router for the Hong Kong AI Law Brain; imports the specialist wrapper selected by the classifier, returns its deterministic result, then optionally asks the specialist-prompt LLM layer to render a grounded answer."""
 
 import importlib
 from ailawfirm_hongkong.brain.intents import Intent, AGENT_FOR_INTENT

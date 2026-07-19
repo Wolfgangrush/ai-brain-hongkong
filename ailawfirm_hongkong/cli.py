@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AI Law Brain — Singapore — terminal front-desk.
+AI Law Brain — Hong Kong — terminal front-desk.
 
 This CLI is the receptionist for the Advocate & Solicitor.  Every
 substantive query is routed through the local brain (python -m
@@ -8,7 +8,7 @@ ailawfirm_hongkong ask "..."); this module only owns dispatch.
 
 Front-desk commands (reception / ask / chat / recap):
     python3 -m ailawfirm_hongkong reception
-    python3 -m ailawfirm_hongkong ask "validate [2023] SGCA 42"
+    python3 -m ailawfirm_hongkong ask "validate [2023] HKCFI 1234"
     python3 -m ailawfirm_hongkong chat
     python3 -m ailawfirm_hongkong recap
 
@@ -297,7 +297,7 @@ def main():
     parser.add_argument(
         "--palace",
         default=None,
-        help="Where the palace lives (default: from ~/.ailawfirm-singapore/config.json or ~/.ailawfirm-singapore/palace)",
+        help="Where the palace lives (default: from ~/.ailawfirm-hongkong/config.json or ~/.ailawfirm-hongkong/palace)",
     )
 
     sub = parser.add_subparsers(dest="command")
@@ -403,7 +403,7 @@ def main():
     # ask — one-shot: route a single query through the brain
     p_ask = sub.add_parser(
         "ask",
-        help="Ask the brain one question — it classifies + routes to the right Singapore specialist",
+        help="Ask the brain one question — it classifies + routes to the right Hong Kong specialist",
     )
     p_ask.add_argument(
         "query",
@@ -414,7 +414,7 @@ def main():
     # chat — interactive terminal session with the brain
     sub.add_parser(
         "chat",
-        help="Talk to the brain in the terminal — each line routes to a Singapore specialist",
+        help="Talk to the brain in the terminal — each line routes to a Hong Kong specialist",
     )
 
     # reception — the "turn it on" boot: greet + systems-check + memory + recap

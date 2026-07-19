@@ -12,5 +12,5 @@ Status: Empty placeholder in v0.1. Real implementation in v0.3+.
 
 ADR-001 (parent dir): combines solo + firm modes per country.
 
-When user runs `ailawfirm-singapore init --mode firm` in v0.1, CLI raises:
+When user runs `ailawfirm-hongkong init --mode firm` in v0.1, CLI raises:
 > "Firm mode not yet implemented in v0.1. Use --mode solo. Firm mode lands in v0.3+."

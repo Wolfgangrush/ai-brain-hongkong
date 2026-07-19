@@ -89,7 +89,7 @@ _NRIC_FG_LETTERS = "XWUTRQPNMLK"
 
 
 def hkid_validate(s: str) -> bool:
-    s = s.strip().upper()
+    s = re.sub(r"[\s\-]", "", s).upper()  # tolerate spaces/hyphens (e.g. 'A123456 (3)')
     m = re.fullmatch(r"([A-Z]{1,2})(\d{6})(?:\(([0-9A])\)|([0-9A]))", s)
     if not m:
         return False

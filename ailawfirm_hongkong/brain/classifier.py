@@ -1,4 +1,4 @@
-"""Rule-based intent detection — Hong Kong v0.1."""
+"""Rule-based intent classifier for the Hong Kong brain; turns a front-desk query into one of the router's known intents before the request is passed to a specialist wrapper and optional memory/LLM enrichment."""
 
 from ailawfirm_hongkong.brain.intents import Intent
 

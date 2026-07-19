@@ -1,7 +1,7 @@
 """
 Calendar publishers — where to drop the .ics file.
 
-v0.1 supports 'local' (default ~/.ailawfirm-singapore/calendar.ics).
+v0.1 supports 'local' (default ~/.ailawfirm-hongkong/calendar.ics).
 v0.2+ adds 'icloud_drive', 'dropbox', 'local_http_server'.
 
 PROVENANCE: STRUCTURAL.
@@ -13,7 +13,7 @@ from pathlib import Path
 def default_local_path() -> Path:
     """Default local publish path. iPhone Calendar can subscribe via file:// URL
     or via a local HTTP server pointed at this file."""
-    return Path.home() / ".ailawfirm-singapore" / "calendar.ics"
+    return Path.home() / ".ailawfirm-hongkong" / "calendar.ics"
 
 
 def publish_local(ics_path: Path, target_path: Path = None) -> dict:

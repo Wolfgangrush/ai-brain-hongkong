@@ -9,7 +9,7 @@ recall across sessions ("what did we do last time?", "remind me…"). Local-only
 offline, no third-party dependencies, fail-soft on any IO / parse error.
 
 Store:
-    ~/.ailawfirm-singapore/memory/sessions.jsonl   (append-only, one JSON per line)
+    ~/.ailawfirm-hongkong/memory/sessions.jsonl   (append-only, one JSON per line)
 
 Public API:
     log_interaction(query, response) -> None
@@ -33,7 +33,7 @@ from typing import Any, Dict, List, Optional
 # storage locations
 # --------------------------------------------------------------------------- #
 
-MEMORY_DIR: Path = Path(os.path.expanduser("~/.ailawfirm-singapore/memory/"))
+MEMORY_DIR: Path = Path(os.path.expanduser("~/.ailawfirm-hongkong/memory/"))
 SESSIONS_FILE: Path = MEMORY_DIR / "sessions.jsonl"
 
 

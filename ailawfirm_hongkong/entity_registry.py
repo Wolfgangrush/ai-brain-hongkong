@@ -271,7 +271,7 @@ class EntityRegistry:
     """
     Persistent personal entity registry.
 
-    Stored at ~/.ailawfirm-singapore/entity_registry.json
+    Stored at ~/.ailawfirm-hongkong/entity_registry.json
     Schema:
     {
       "mode": "personal",   # work | personal | combo

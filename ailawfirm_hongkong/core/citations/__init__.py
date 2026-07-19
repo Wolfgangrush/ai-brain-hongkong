@@ -1,0 +1,1 @@
+"""Citation-core namespace for Hong Kong legal citation support; concrete parsing currently lives in the callable MCP validator while this package reserves the stable core boundary for shared citation helpers."""

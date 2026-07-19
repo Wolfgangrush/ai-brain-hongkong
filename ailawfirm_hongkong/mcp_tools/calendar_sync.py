@@ -1,9 +1,4 @@
-"""
-singapore_calendar_sync MCP tool — v0.1.
-
-Writes the current matter calendar to an .ics file and publishes it.
-PROVENANCE: STRUCTURAL + ADR-002 D4-D7.
-"""
+"""Calendar-sync MCP tool for the Hong Kong brain; the public function name remains ``singapore_calendar_sync`` for test/client compatibility, while the implementation writes the current matter calendar to an ICS file and publishes it locally per ADR-002 D4-D7."""
 
 from ailawfirm_hongkong.core.calendar import publishers
 from ailawfirm_hongkong.core.calendar.ics_writer import write_ics

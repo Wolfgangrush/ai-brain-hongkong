@@ -1,11 +1,11 @@
 """Local-AI bridge — one command installs Ollama + downloads Qwen3 + writes config.
 
 Usage from CLI:
-    ailawfirm-singapore connect-local
-    ailawfirm-singapore connect-local --yes      # skip prompts
-    ailawfirm-singapore connect-local --model qwen3:7b   # force a specific model
+    ailawfirm-hongkong connect-local
+    ailawfirm-hongkong connect-local --yes      # skip prompts
+    ailawfirm-hongkong connect-local --model qwen3:7b   # force a specific model
 
-Result: ~/.ailawfirm-singapore/config.json is written with ai_provider=ollama and the
+Result: ~/.ailawfirm-hongkong/config.json is written with ai_provider=ollama and the
 selected model. All subsequent CLI invocations route to local Ollama. No queries
 leave your laptop.
 
@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-COUNTRY = "singapore"
+COUNTRY = "hongkong"
 CONFIG_DIR = Path.home() / f".ailawfirm-{COUNTRY}"
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
@@ -46,7 +46,7 @@ def install_ollama_instructions() -> None:
     else:
         print(f"Visit https://ollama.com/download for {system}")
     print()
-    print("Then run `ailawfirm-singapore connect-local` again.")
+    print("Then run `ailawfirm-hongkong connect-local` again.")
 
 
 def detect_ram_gb() -> float:
@@ -187,7 +187,7 @@ def cmd_connect_local(args) -> int:
     print("No queries leave your machine.")
     print()
     print("To switch to a cloud provider later (use only for non-client work):")
-    print("  ailawfirm-singapore connect-cloud --provider deepseek --cloud-warning-acknowledged")
+    print("  ailawfirm-hongkong connect-cloud --provider deepseek --cloud-warning-acknowledged")
     print()
     return 0
 

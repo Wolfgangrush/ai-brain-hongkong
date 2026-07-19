@@ -14,7 +14,7 @@ NEVER adds (intentional per ADR-002 D6):
 - Direct Google Calendar API integration (PDPA/LPCR concern — sends client matter data to third party)
 
 User pattern:
-1. v0.1 writes ~/.ailawfirm-singapore/calendar.ics
+1. v0.1 writes ~/.ailawfirm-hongkong/calendar.ics
 2. User publishes via local HTTP / Dropbox / iCloud Drive (their choice)
 3. iPhone Calendar / Google Calendar subscribes by URL
 4. Refresh interval: 15min-1hr typical

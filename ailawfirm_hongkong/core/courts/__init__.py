@@ -1,0 +1,1 @@
+"""Court-core namespace for Hong Kong court and tribunal support; concrete lookup currently lives in the callable MCP tool while this package reserves the stable core boundary for shared court helpers."""

@@ -1,4 +1,4 @@
-"""Intent enum for the Singapore brain layer."""
+"""Intent enum and agent mapping for the Hong Kong brain layer; the classifier emits these values and the router uses them to select one of the seven thin specialist wrappers."""
 
 from enum import Enum
 
