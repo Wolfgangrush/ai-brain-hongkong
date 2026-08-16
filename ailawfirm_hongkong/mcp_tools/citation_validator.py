@@ -17,15 +17,9 @@ _NEUTRAL_PATTERNS = {
     "HKFC": re.compile(r"^\[(?P<year>\d{4})\]\s+HKFC\s+(?P<serial>\d+)$"),
 }
 _REPORT_PATTERNS = {
-    "HKLRD": re.compile(
-        r"^\((?P<year>\d{4})\)\s+(?P<volume>\d+)\s+HKLRD\s+(?P<page>\d+)$"
-    ),
-    "HKC": re.compile(
-        r"^\[(?P<year>\d{4})\]\s+(?P<volume>\d+)\s+HKC\s+(?P<page>\d+)$"
-    ),
-    "HKCFAR": re.compile(
-        r"^\((?P<year>\d{4})\)\s+(?P<volume>\d+)\s+HKCFAR\s+(?P<page>\d+)$"
-    ),
+    "HKLRD": re.compile(r"^\((?P<year>\d{4})\)\s+(?P<volume>\d+)\s+HKLRD\s+(?P<page>\d+)$"),
+    "HKC": re.compile(r"^\[(?P<year>\d{4})\]\s+(?P<volume>\d+)\s+HKC\s+(?P<page>\d+)$"),
+    "HKCFAR": re.compile(r"^\((?P<year>\d{4})\)\s+(?P<volume>\d+)\s+HKCFAR\s+(?P<page>\d+)$"),
 }
 
 

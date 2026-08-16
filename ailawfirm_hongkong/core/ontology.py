@@ -117,7 +117,9 @@ class HongKongConductRule(Enum):
     BAR_CAB_RANK = "Cab-rank rule (barristers)"
     # Shared / paramount
     DUTY_TO_COURT_PARAMOUNT = "Paramount duty to the Court (both branches)"
-    LPO_CAP159 = "Legal Practitioners Ordinance (Cap. 159) — admission & regulation of both branches"
+    LPO_CAP159 = (
+        "Legal Practitioners Ordinance (Cap. 159) — admission & regulation of both branches"
+    )
 
 
 @dataclass
@@ -145,7 +147,9 @@ class Citation:
     Reporters: HKLRD (HK Law Reports & Digest) · HKC (HK Cases) · HKCFAR (CFA Reports)."""
 
     raw: str
-    format: str  # 'HKCFA' | 'HKCA' | 'HKCFI' | 'HKDC' | 'HKFC' | 'HKLRD' | 'HKC' | 'HKCFAR' | 'UNKNOWN'
+    format: (
+        str  # 'HKCFA' | 'HKCA' | 'HKCFI' | 'HKDC' | 'HKFC' | 'HKLRD' | 'HKC' | 'HKCFAR' | 'UNKNOWN'
+    )
     year: Optional[int] = None
     volume_or_court: Optional[str] = None
     page_or_serial: Optional[int] = None

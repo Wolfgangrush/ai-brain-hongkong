@@ -74,7 +74,9 @@ HKID_RE = re.compile(r"\b[A-Z]{1,2}\d{6}\s?(?:\([0-9A]\)(?=\W|$)|[0-9A]\b)", re.
 HK_PHONE_RE = re.compile(r"(?<!\w)(?:\+?852[\s-]?)?[235679]\d{3}[\s-]?\d{4}(?!\w)")
 
 # Hong Kong neutral citations: [YYYY] HKCFA/HKCA/HKCFI/HKDC/HKFC N
-HK_CASE_RE = re.compile(r"\[\d{4}\]\s*(?:HKCFA|HKCA|HKCFI|HKDC|HKFC|HKMagC|HKLdT|HKLaT|HKCT|HKCrC|HKSCT|HKOAT)\s+\d{1,4}\b")
+HK_CASE_RE = re.compile(
+    r"\[\d{4}\]\s*(?:HKCFA|HKCA|HKCFI|HKDC|HKFC|HKMagC|HKLdT|HKLaT|HKCT|HKCrC|HKSCT|HKOAT)\s+\d{1,4}\b"
+)
 
 # RETAINED — cross-jurisdiction coverage for HK matters touching
 # India/Singapore parties. These detectors are harmless extra recall; checksum
@@ -347,7 +349,6 @@ class PseudonymisationGateway:
             # PRIMARY — Hong Kong.
             (HKID_RE, "HKID", hkid_validate),
             (HK_CASE_RE, "HK_CASE"),
-
             # RETAINED — cross-jurisdiction coverage for HK matters touching
             # India/Singapore parties (harmless extra recall; validated where possible).
             (UEN_CTX_RE, "UEN"),
@@ -366,7 +367,6 @@ class PseudonymisationGateway:
             (BH_VEHICLE_RE, "VEHICLE"),
             (BANK_ACCT_RE, "BANK_ACCT"),
             (EMAIL_RE, "EMAIL"),
-
             # Looser phone/date patterns run after identifiers and case references.
             (HK_PHONE_RE, "HK_PHONE"),
             (SG_PHONE_RE, "SG_PHONE"),

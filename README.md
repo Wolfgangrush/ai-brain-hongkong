@@ -15,7 +15,17 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 # AI Brain for Hong Kong Lawyers — SOLO edition
 
-> **Free practice OS for a Hong Kong solicitor or barrister. Terminal-native. Local-first by default. Cloud-LLM optional only behind a PII pseudonymisation gateway. MIT-licensed. Built on [MemPalace](https://github.com/MemPalace/mempalace).**
+> **Free practice OS for a Hong Kong solicitor or barrister. Terminal-native. Cloud-LLM behind a PII pseudonymisation gateway (a local-model tier is the next milestone, not yet wired). MIT-licensed. Built on [MemPalace](https://github.com/MemPalace/mempalace).**
+
+> ### ⚠️ Local-model tier is NOT wired yet (2026-08-16)
+> The local Ollama tier described below is **not implemented in this release** — no code path
+> routes inference to Ollama, so nothing in this repository currently delivers the
+> "nothing leaves your laptop" position, and no regulatory duty here is satisfied by *absence of
+> transmission* today. The **cloud path and its pseudonymisation gateway are real** (wired on
+> every egress, covered by tests). Assume every AI answer is cloud-processed until this notice is
+> removed. See `MODEL_SETUP.md`.
+
+
 
 **For qualified legal professionals only.** Hong Kong has a **split legal profession**. Solicitors are regulated by the Law Society of Hong Kong. Barristers are regulated by the Hong Kong Bar Association. This project is for Hong Kong solicitors and barristers using an open-source software assistant in their own work, and for supervised staff working under them. **If you are not a qualified legal professional, do not use this tool to produce client-facing legal work.** Read [DISCLAIMER.md](DISCLAIMER.md) before installation.
 

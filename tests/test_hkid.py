@@ -5,7 +5,7 @@ check-digit algorithm. If codex's `hkid_validate` mis-transcribes the algorithm,
 these assertions fail. The algorithm is fixed/official; independence is in the
 separate code path + hand-verified anchor ("A123456(3)" is a known-valid form).
 """
-import re
+
 import pytest
 
 from ailawfirm_hongkong._pii_validators import hkid_validate
@@ -60,5 +60,5 @@ def test_structural_junk_rejected():
 def test_accepts_no_parens_and_spaces():
     body = "A123456"
     c = _ref_check_char(body)
-    assert hkid_validate(f"{body}{c}") is True       # no parentheses
+    assert hkid_validate(f"{body}{c}") is True  # no parentheses
     assert hkid_validate(f"  {body}({c})  ") is True  # surrounding whitespace
