@@ -94,10 +94,10 @@ def _is_local_provider(provider):
 def available():
     """True iff some LLM is configured:
 
-      * a local provider is selected in ``~/.ailawfirm-hongkong/config.json``
-        (regardless of whether the endpoint is currently reachable — we
-        re-check reachability per call so a late-started daemon is honoured),
-      * OR a cloud key is present in the environment.
+    * a local provider is selected in ``~/.ailawfirm-hongkong/config.json``
+      (regardless of whether the endpoint is currently reachable — we
+      re-check reachability per call so a late-started daemon is honoured),
+    * OR a cloud key is present in the environment.
     """
     provider, _, _ = _read_provider_config()
     if _is_local_provider(provider):
@@ -155,8 +155,7 @@ def _ollama_post(system, user, host, model, max_tokens, timeout):
         # Malformed host (no scheme, etc.) — urllib rejects at Request() time.
         # Surface as a fail-closed LLMError, never a raw ValueError leak.
         raise LLMError(
-            f"malformed ollama_host {host!r} — refusing to call any endpoint "
-            f"(fail closed): {exc}"
+            f"malformed ollama_host {host!r} — refusing to call any endpoint (fail closed): {exc}"
         ) from exc
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -170,9 +169,7 @@ def _ollama_post(system, user, host, model, max_tokens, timeout):
     try:
         parsed = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise LLMError(
-            f"malformed response from local Ollama (non-JSON): {exc}"
-        ) from exc
+        raise LLMError(f"malformed response from local Ollama (non-JSON): {exc}") from exc
     try:
         return parsed["message"]["content"]
     except (KeyError, TypeError) as exc:
@@ -356,7 +353,12 @@ def complete(
     _, key, _ = _cfg()
     provider, ollama_host, ollama_model = _read_provider_config()
 
-    force_cloud = os.environ.get("AILAWFIRM_FORCE_CLOUD", "").strip() in ("1", "true", "TRUE", "yes")
+    force_cloud = os.environ.get("AILAWFIRM_FORCE_CLOUD", "").strip() in (
+        "1",
+        "true",
+        "TRUE",
+        "yes",
+    )
 
     if _is_local_provider(provider) and not force_cloud:
         host = ollama_host or LOCAL_DEFAULT_HOST

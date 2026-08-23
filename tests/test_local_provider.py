@@ -42,9 +42,7 @@ class _FakeResp:
 def _patch_provider(monkeypatch, *, provider="", host="", model=""):
     """Force a specific provider config + clear cloud env so the cloud path
     can't accidentally take over from underneath the test."""
-    monkeypatch.setattr(
-        llm, "_read_provider_config", lambda: (provider, host, model)
-    )
+    monkeypatch.setattr(llm, "_read_provider_config", lambda: (provider, host, model))
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_BASE_URL", raising=False)
@@ -62,9 +60,7 @@ def _ollama_reply(content="ok"):
 
 
 def test_local_provider_posts_to_ollama_host(monkeypatch):
-    _patch_provider(
-        monkeypatch, provider="ollama", host="http://localhost:11434", model="qwen3:7b"
-    )
+    _patch_provider(monkeypatch, provider="ollama", host="http://localhost:11434", model="qwen3:7b")
     captured = {}
 
     def fake_urlopen(req, *a, **k):
@@ -89,9 +85,7 @@ def test_local_provider_posts_to_ollama_host(monkeypatch):
 
 def test_local_provider_accepts_alias_local(monkeypatch):
     """`ai_provider: local` is also accepted (alias for ollama)."""
-    _patch_provider(
-        monkeypatch, provider="local", host="http://localhost:11434", model="qwen3:7b"
-    )
+    _patch_provider(monkeypatch, provider="local", host="http://localhost:11434", model="qwen3:7b")
     captured = {}
 
     def fake_urlopen(req, *a, **k):
@@ -251,7 +245,9 @@ def test_no_provider_no_key_raises_existing_error(monkeypatch):
     _patch_provider(monkeypatch)
     with pytest.raises(llm.LLMError) as exc_info:
         llm.complete("sys", "hi")
-    assert "ANTHROPIC_AUTH_TOKEN" in str(exc_info.value) or "ANTHROPIC_API_KEY" in str(exc_info.value)
+    assert "ANTHROPIC_AUTH_TOKEN" in str(exc_info.value) or "ANTHROPIC_API_KEY" in str(
+        exc_info.value
+    )
 
 
 def test_cloud_key_overrides_local_provider(monkeypatch):
@@ -374,7 +370,9 @@ def test_available_true_when_local_provider_selected(monkeypatch):
 
 
 def test_model_name_reports_local_model(monkeypatch):
-    _patch_provider(monkeypatch, provider="ollama", host="http://localhost:11434", model="llama3.3:8b")
+    _patch_provider(
+        monkeypatch, provider="ollama", host="http://localhost:11434", model="llama3.3:8b"
+    )
     assert llm.model_name() == "llama3.3:8b"
 
 
@@ -390,6 +388,7 @@ def test_model_name_falls_back_to_qwen3_default(monkeypatch):
 # exported — silently to the cloud. That is the false-privilege-assurance
 # failure this whole tier exists to remove. These tests pin the corrected rule.
 
+
 def test_local_config_wins_even_when_cloud_key_is_present(monkeypatch):
     """A solicitor who ran connect-local must go local even with a key exported."""
     import ailawfirm_hongkong.brain.llm as llm
@@ -397,7 +396,8 @@ def test_local_config_wins_even_when_cloud_key_is_present(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "sk-ant-a-key-that-happens-to-exist")
     monkeypatch.delenv("AILAWFIRM_FORCE_CLOUD", raising=False)
     monkeypatch.setattr(
-        llm, "_read_provider_config",
+        llm,
+        "_read_provider_config",
         lambda: ("ollama", "http://localhost:11434", "qwen3:7b"),
     )
 
@@ -426,15 +426,18 @@ def test_force_cloud_env_var_is_the_only_way_to_override_local(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "sk-ant-key")
     monkeypatch.setenv("AILAWFIRM_FORCE_CLOUD", "1")
     monkeypatch.setattr(
-        llm, "_read_provider_config",
+        llm,
+        "_read_provider_config",
         lambda: ("ollama", "http://localhost:11434", "qwen3:7b"),
     )
 
     called = {}
     monkeypatch.setattr(
-        llm, "_local_complete",
+        llm,
+        "_local_complete",
         lambda *a, **k: (_ for _ in ()).throw(AssertionError("local taken despite FORCE_CLOUD")),
     )
+
     def _fake_cloud(*a, **k):
         called["cloud"] = True
         return "cloud-answer"
