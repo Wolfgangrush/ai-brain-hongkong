@@ -1,6 +1,6 @@
 """Tests for hongkong_citation_validator MCP tool — Hong Kong v0.1."""
 
-from ailawfirm_hongkong.mcp_tools.citation_validator import hongkong_citation_validator
+from aibrain_hongkong.mcp_tools.citation_validator import hongkong_citation_validator
 
 
 def test_valid_hkcfa_neutral():

@@ -3,7 +3,7 @@
 ## In scope (v0.1 must-haves)
 
 - [x] Forked from MemPalace 3.0.0 (MIT) — `_research/` preserved
-- [x] Package renamed to `ailawfirm_hongkong`
+- [x] Package renamed to `aibrain_hongkong`
 - [x] pyproject.toml v0.1.0 with Hong Kong Solo metadata
 - [x] README positioned for Hong Kong solicitors and barristers · MemPalace credited
 - [x] SCOPE.md (this file)

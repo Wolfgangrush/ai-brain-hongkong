@@ -47,10 +47,10 @@ This is the SOLO terminal edition. You talk to it from the command line, or from
 
 | Command | What it does |
 |---|---|
-| `ailawfirm-hongkong reception` | **"turn it on"** — greet, systems-check, and load retrospective memory |
-| `ailawfirm-hongkong ask "<question>"` | one-shot query routed through the brain |
-| `ailawfirm-hongkong chat` | interactive session; keep asking and the brain routes for you |
-| `ailawfirm-hongkong recap` | recent-session retrospective memory |
+| `aibrain-hongkong reception` | **"turn it on"** — greet, systems-check, and load retrospective memory |
+| `aibrain-hongkong ask "<question>"` | one-shot query routed through the brain |
+| `aibrain-hongkong chat` | interactive session; keep asking and the brain routes for you |
+| `aibrain-hongkong recap` | recent-session retrospective memory |
 
 Several specialist agents are **v0.1 skeletons**. Their structure is present, but substantive answers come from the connected LLM host and must be verified. This is software for a Hong Kong practitioner, not a substitute practitioner.
 
@@ -149,13 +149,13 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-hongkong.git
 After installation, the command you use is:
 
 ```bash
-ailawfirm-hongkong
+aibrain-hongkong
 ```
 
 ### Step 3 — Connect a local AI brain
 
 ```bash
-ailawfirm-hongkong connect-local
+aibrain-hongkong connect-local
 ```
 
 Local mode is the preferred privacy posture for client matters because no query is sent to a cloud-AI provider.
@@ -163,11 +163,11 @@ Local mode is the preferred privacy posture for client matters because no query 
 ### Step 4 — Run
 
 ```bash
-ailawfirm-hongkong reception
-ailawfirm-hongkong ask "validate [2023] HKCFI 1234"
-ailawfirm-hongkong ask "which court has jurisdiction over my matter"
-ailawfirm-hongkong chat
-ailawfirm-hongkong recap
+aibrain-hongkong reception
+aibrain-hongkong ask "validate [2023] HKCFI 1234"
+aibrain-hongkong ask "which court has jurisdiction over my matter"
+aibrain-hongkong chat
+aibrain-hongkong recap
 ```
 
 Inside a host CLI opened in this folder, just say **"turn it on"**. The repository rules route substantive legal queries through the brain.
@@ -189,7 +189,7 @@ Sample prompts:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-first state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm-hongkong/`. The tool is local-first, runs in the terminal, and is built so the publisher operates no first-party cloud service for your matters.
+**(1) Local-first state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.aibrain-hongkong/`. The tool is local-first, runs in the terminal, and is built so the publisher operates no first-party cloud service for your matters.
 
 **(2) LLM backend — you choose.** Local mode keeps prompts on your machine. Cloud mode is optional and should be a deliberate practitioner decision.
 
@@ -213,8 +213,8 @@ The Compliance Officer flags Hong Kong conduct, privacy, client-money, AML/KYC, 
 ## 📁 Where your data lives
 
 ```text
-~/.ailawfirm-hongkong/                  ← Mac/Linux
-C:\Users\YourName\.ailawfirm_hongkong\  ← Windows
+~/.aibrain-hongkong/                  ← Mac/Linux
+C:\Users\YourName\.aibrain_hongkong\  ← Windows
 ├── palace/                             ← matter/client/citation memory
 ├── config.json                         ← settings
 ├── calendars/                          ← generated .ics feeds
@@ -230,7 +230,7 @@ Copy this folder to your chosen backup location if you want a portable backup of
 When a new version of AI Brain — Hong Kong is published, update with one command:
 
 ```bash
-ailawfirm-hongkong update
+aibrain-hongkong update
 ```
 
 Under the hood this should pull from the Hong Kong repository at:
@@ -239,7 +239,7 @@ Under the hood this should pull from the Hong Kong repository at:
 https://github.com/Wolfgangrush/ai-brain-hongkong
 ```
 
-After it finishes, restart any open `ailawfirm-hongkong` session so the new skills and prompts load.
+After it finishes, restart any open `aibrain-hongkong` session so the new skills and prompts load.
 
 ### When to update
 
@@ -251,7 +251,7 @@ After it finishes, restart any open `ailawfirm-hongkong` session so the new skil
 
 - Your matter folders.
 - Your local `CLAUDE.md` customisations, where present.
-- Your `~/.ailawfirm-hongkong/` config and palace data.
+- Your `~/.aibrain-hongkong/` config and palace data.
 - Your chosen AI model setup.
 
 Only the installed code, skills, and template files refresh. Your practice data is not replaced by an update.

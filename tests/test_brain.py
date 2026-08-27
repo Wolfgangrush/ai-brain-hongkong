@@ -1,8 +1,8 @@
 """Brain end-to-end tests — Hong Kong."""
 
-from ailawfirm_hongkong.brain.router import think
-from ailawfirm_hongkong.brain.classifier import classify
-from ailawfirm_hongkong.brain.intents import Intent
+from aibrain_hongkong.brain.router import think
+from aibrain_hongkong.brain.classifier import classify
+from aibrain_hongkong.brain.intents import Intent
 
 
 def test_citation_lookup_routes():

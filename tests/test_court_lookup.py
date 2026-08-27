@@ -1,6 +1,6 @@
 """Tests for hongkong_court_lookup MCP tool — Hong Kong v0.1."""
 
-from ailawfirm_hongkong.mcp_tools.court_lookup import hongkong_court_lookup
+from aibrain_hongkong.mcp_tools.court_lookup import hongkong_court_lookup
 
 
 def test_lookup_court_of_final_appeal_exact():

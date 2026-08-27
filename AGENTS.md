@@ -7,7 +7,7 @@
 For **any** substantive query — citation, court / forum, limitation / deadline, drafting, Hong Kong professional-conduct / PDPO / compliance, matter lookup, calendar, or **any** question of law — do **NOT** answer from your own knowledge. Run:
 
 ```bash
-python3 -m ailawfirm_hongkong ask "<the user's question, verbatim>"
+python3 -m aibrain_hongkong ask "<the user's question, verbatim>"
 ```
 
 and relay the result. The brain is AI-backed and grounded on a deterministic engine — it is the authority on correctness. Always keep the caveat on every answer: *"AI can be wrong — please verify before you rely on it."*
@@ -17,7 +17,7 @@ and relay the result. The brain is AI-backed and grounded on a deterministic eng
 On "turn it on" / "start" / "boot" / "wake the brain", run first:
 
 ```bash
-python3 -m ailawfirm_hongkong reception
+python3 -m aibrain_hongkong reception
 ```
 
 That boots the brain, verifies all seven specialists are online, turns on retrospective memory, and shows the last-session recap.
@@ -25,10 +25,10 @@ That boots the brain, verifies all seven specialists are online, turns on retros
 ## Commands available
 
 ```bash
-python3 -m ailawfirm_hongkong reception   # greet + systems-check + memory + recap
-python3 -m ailawfirm_hongkong ask "<q>"   # route one query through the brain
-python3 -m ailawfirm_hongkong chat        # interactive REPL
-python3 -m ailawfirm_hongkong recap       # recent-session retrospective memory
+python3 -m aibrain_hongkong reception   # greet + systems-check + memory + recap
+python3 -m aibrain_hongkong ask "<q>"   # route one query through the brain
+python3 -m aibrain_hongkong chat        # interactive REPL
+python3 -m aibrain_hongkong recap       # recent-session retrospective memory
 ```
 
 ## Only exception

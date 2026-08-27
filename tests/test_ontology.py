@@ -1,6 +1,6 @@
 """Tests for ontology module — Hong Kong v0.1."""
 
-from ailawfirm_hongkong.core.ontology import (
+from aibrain_hongkong.core.ontology import (
     MatterType,
     HongKongCourt,
     HongKongStatute,

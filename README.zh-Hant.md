@@ -39,10 +39,10 @@
 
 | 指令 | 作用 |
 |---|---|
-| `ailawfirm-hongkong reception` | **「開機」**——問候、系統檢查，並載入回顧記憶 |
-| `ailawfirm-hongkong ask "<問題>"` | 經大腦路由的一次性查詢 |
-| `ailawfirm-hongkong chat` | 互動對話；持續發問，大腦為你路由 |
-| `ailawfirm-hongkong recap` | 近期工作節的回顧記憶 |
+| `aibrain-hongkong reception` | **「開機」**——問候、系統檢查，並載入回顧記憶 |
+| `aibrain-hongkong ask "<問題>"` | 經大腦路由的一次性查詢 |
+| `aibrain-hongkong chat` | 互動對話；持續發問，大腦為你路由 |
+| `aibrain-hongkong recap` | 近期工作節的回顧記憶 |
 
 部分專員代理仍屬 **v0.1 骨架**：結構已就位，但實質答案來自所連接的大型語言模型宿主，且必須核實。本工具是供香港執業者使用的軟件，並非執業者的替代品。
 
@@ -141,13 +141,13 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-hongkong.git
 安裝後所使用的指令為：
 
 ```bash
-ailawfirm-hongkong
+aibrain-hongkong
 ```
 
 ### 第三步 —— 連接本地 AI 大腦
 
 ```bash
-ailawfirm-hongkong connect-local
+aibrain-hongkong connect-local
 ```
 
 處理客戶案件時，本地模式是首選的私隱姿態，因為不會有任何查詢送往雲端 AI 供應商。
@@ -155,11 +155,11 @@ ailawfirm-hongkong connect-local
 ### 第四步 —— 運行
 
 ```bash
-ailawfirm-hongkong reception
-ailawfirm-hongkong ask "validate [2023] HKCFI 1234"
-ailawfirm-hongkong ask "which court has jurisdiction over my matter"
-ailawfirm-hongkong chat
-ailawfirm-hongkong recap
+aibrain-hongkong reception
+aibrain-hongkong ask "validate [2023] HKCFI 1234"
+aibrain-hongkong ask "which court has jurisdiction over my matter"
+aibrain-hongkong chat
+aibrain-hongkong recap
 ```
 
 在此資料夾內開啟的宿主 CLI 中，只需說 **「turn it on」**（開機）。版本庫規則會把實質法律查詢路由至大腦。
@@ -170,7 +170,7 @@ ailawfirm-hongkong recap
 
 **架構——三個部件決定你的私隱姿態：**
 
-**（1）本地優先的狀態。** 你的案件、擬稿、審計日誌、行事曆項目及設定，均存放於 `~/.ailawfirm-hongkong/`。本工具本地優先、在終端機運行，其設計使發佈者不會為你的案件營運任何第一方雲端服務。
+**（1）本地優先的狀態。** 你的案件、擬稿、審計日誌、行事曆項目及設定，均存放於 `~/.aibrain-hongkong/`。本工具本地優先、在終端機運行，其設計使發佈者不會為你的案件營運任何第一方雲端服務。
 
 **（2）大型語言模型後端——由你選擇。** 本地模式將提示留在你的機器上；雲端模式屬可選，並應由執業者審慎決定。
 
@@ -194,8 +194,8 @@ ailawfirm-hongkong recap
 ## 📁 你的資料存放於何處
 
 ```text
-~/.ailawfirm-hongkong/                  ← Mac／Linux
-C:\Users\YourName\.ailawfirm-hongkong\  ← Windows
+~/.aibrain-hongkong/                  ← Mac／Linux
+C:\Users\YourName\.aibrain-hongkong\  ← Windows
 ├── palace/                             ← 案件／客戶／判例記憶
 ├── config.json                         ← 設定
 ├── calendars/                          ← 生成的 .ics 訂閱
@@ -211,7 +211,7 @@ C:\Users\YourName\.ailawfirm-hongkong\  ← Windows
 當「香港 AI 大腦」發佈新版本時，以一個指令更新：
 
 ```bash
-ailawfirm-hongkong update
+aibrain-hongkong update
 ```
 
 其背後會自香港版本庫拉取：
@@ -220,13 +220,13 @@ ailawfirm-hongkong update
 https://github.com/Wolfgangrush/ai-brain-hongkong
 ```
 
-完成後，請重新啟動任何開啟中的 `ailawfirm-hongkong` 對話，以載入新的技能與提示。
+完成後，請重新啟動任何開啟中的 `aibrain-hongkong` 對話，以載入新的技能與提示。
 
 ### 甚麼**不會**因更新而改變（按設計）
 
 - 你的案件資料夾。
 - 你本地的 `CLAUDE.md` 自訂內容（如有）。
-- 你的 `~/.ailawfirm-hongkong/` 設定與 palace 資料。
+- 你的 `~/.aibrain-hongkong/` 設定與 palace 資料。
 - 你所選的 AI 模型設定。
 
 只有已安裝的程式碼、技能及範本檔案會更新。更新不會取代你的執業資料。

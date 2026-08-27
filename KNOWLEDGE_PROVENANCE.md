@@ -20,7 +20,7 @@ This file maps every domain claim in the codebase to its source. The CORPUS-AS-V
 
 ## v0.1 claim ledger
 
-### Court hierarchy (in `ailawfirm_hongkong/core/ontology.py` — `HongKongCourt` enum)
+### Court hierarchy (in `aibrain_hongkong/core/ontology.py` — `HongKongCourt` enum)
 
 | Claim | Provenance |
 |---|---|

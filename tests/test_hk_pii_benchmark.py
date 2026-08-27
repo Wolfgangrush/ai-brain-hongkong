@@ -6,7 +6,7 @@ codes, no-space citation) are asserted HARD here — they PASS because the fixes
 """
 
 import pytest
-from ailawfirm_hongkong._pii_validators import (
+from aibrain_hongkong._pii_validators import (
     hkid_validate,
     aadhaar_validate,
     gstin_validate,
@@ -14,7 +14,7 @@ from ailawfirm_hongkong._pii_validators import (
     nric_validate,
     itin_validate,
 )
-from ailawfirm_hongkong.pseudonymisation import (
+from aibrain_hongkong.pseudonymisation import (
     PseudonymisationGateway,
     HK_PHONE_RE,
     SG_PHONE_RE,

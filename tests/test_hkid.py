@@ -8,7 +8,7 @@ separate code path + hand-verified anchor ("A123456(3)" is a known-valid form).
 
 import pytest
 
-from ailawfirm_hongkong._pii_validators import hkid_validate
+from aibrain_hongkong._pii_validators import hkid_validate
 
 
 def _ref_check_char(body: str) -> str:

@@ -1,6 +1,6 @@
 """MCP server smoke test — Hong Kong v0.1."""
 
-from ailawfirm_hongkong.mcp_server import TOOLS, handle_request
+from aibrain_hongkong.mcp_server import TOOLS, handle_request
 
 
 def test_hongkong_tools_registered():

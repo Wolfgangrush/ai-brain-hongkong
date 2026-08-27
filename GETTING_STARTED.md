@@ -38,7 +38,7 @@ cd ai-brain-hongkong
 pip install -e .
 
 # Connect to your AI brain (choose ONE — see MODEL_SETUP.md for full options)
-python3 -m ailawfirm_hongkong connect-local
+python3 -m aibrain_hongkong connect-local
 ```
 
 That's it. You now have a Hong Kong practice OS running on your laptop.
@@ -73,7 +73,7 @@ That's it. You now have a Hong Kong practice OS running on your laptop.
 3. ✅ **Read disclaimers** — [`DISCLAIMER.md`](DISCLAIMER.md) + [`NO_PII_NO_DATA.md`](NO_PII_NO_DATA.md).
 4. ✅ **Audit checklist** — [`AUDIT_v0.1.md`](AUDIT_v0.1.md) walks the LEGAL_EXPOSURE_PLAYBOOK v0.1 compliance.
 5. ✅ **Privacy** — read [`PII_SCAN_v0.1.md`](PII_SCAN_v0.1.md) for the Pseudonymisation Gateway design.
-6. ✅ **Start using** — `python3 -m ailawfirm_hongkong --help` for commands.
+6. ✅ **Start using** — `python3 -m aibrain_hongkong --help` for commands.
 
 ---
 
