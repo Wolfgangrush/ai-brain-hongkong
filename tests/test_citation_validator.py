@@ -37,6 +37,25 @@ def test_valid_hkfc_neutral():
     assert r["format"] == "HKFC"
 
 
+def test_valid_remaining_pd55_neutral_codes():
+    cases = [
+        ("HKMagC", "[2024] HKMagC 15", 2024, 15),
+        ("HKLdT", "[2023] HKLdT 42", 2023, 42),
+        ("HKLaT", "[2024] HKLaT 7", 2024, 7),
+        ("HKCT", "[2023] HKCT 3", 2023, 3),
+        ("HKCrC", "[2024] HKCrC 11", 2024, 11),
+        ("HKSCT", "[2024] HKSCT 88", 2024, 88),
+        ("HKOAT", "[2022] HKOAT 4", 2022, 4),
+    ]
+    for code, citation, year, serial in cases:
+        r = hongkong_citation_validator(citation)
+        assert r["valid"] is True
+        assert r["format"] == code
+        assert r["court_or_reporter"] == code
+        assert r["year"] == year
+        assert r["page_or_serial"] == serial
+
+
 def test_valid_hklrd_report():
     r = hongkong_citation_validator("(2023) 1 HKLRD 100")
     assert r["valid"] is True

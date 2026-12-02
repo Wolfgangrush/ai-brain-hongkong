@@ -9,12 +9,23 @@ import re
 from aibrain_hongkong.core.ontology import Citation
 
 
+_NEUTRAL_COURT_CODES = (
+    "HKCFA",
+    "HKCA",
+    "HKCFI",
+    "HKDC",
+    "HKFC",
+    "HKMagC",
+    "HKLdT",
+    "HKLaT",
+    "HKCT",
+    "HKCrC",
+    "HKSCT",
+    "HKOAT",
+)
 _NEUTRAL_PATTERNS = {
-    "HKCFA": re.compile(r"^\[(?P<year>\d{4})\]\s+HKCFA\s+(?P<serial>\d+)$"),
-    "HKCA": re.compile(r"^\[(?P<year>\d{4})\]\s+HKCA\s+(?P<serial>\d+)$"),
-    "HKCFI": re.compile(r"^\[(?P<year>\d{4})\]\s+HKCFI\s+(?P<serial>\d+)$"),
-    "HKDC": re.compile(r"^\[(?P<year>\d{4})\]\s+HKDC\s+(?P<serial>\d+)$"),
-    "HKFC": re.compile(r"^\[(?P<year>\d{4})\]\s+HKFC\s+(?P<serial>\d+)$"),
+    code: re.compile(rf"^\[(?P<year>\d{{4}})\]\s+{code}\s+(?P<serial>\d+)$")
+    for code in _NEUTRAL_COURT_CODES
 }
 _REPORT_PATTERNS = {
     "HKLRD": re.compile(r"^\((?P<year>\d{4})\)\s+(?P<volume>\d+)\s+HKLRD\s+(?P<page>\d+)$"),

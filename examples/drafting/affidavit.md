@@ -1,107 +1,104 @@
-# Affidavit — Singapore (ROC 2021)
+# Affidavit / Affirmation — Hong Kong (RHC Cap. 4A / RDC Cap. 336H)
 
-PROVENANCE: CITED:_research/02-court-rules-civil.md · _research/13-citation-format-primary.md · _research/37-court-form-originating-application.md
+PROVENANCE: STRUCTURAL (Rules of the High Court Cap. 4A, Order 41; Rules of the District Court Cap. 336H, Order 41; Evidence Ordinance Cap. 8) · _statute_corpus/s05-evidence-ordinance.md
 
-> **Use of this template:** Scaffold for qualified Singapore counsel. Replace every `<PLACEHOLDER>` with verified case-specific data. An affidavit is sworn / affirmed evidence — the deponent's contents must be within the deponent's knowledge (or sources of information / belief expressly identified).
+> **Use of this template:** Scaffold for qualified Hong Kong legal practitioners (solicitors and barristers). Replace every `<PLACEHOLDER>` with verified case-specific data. An affidavit (sworn) or affirmation (affirmed) is formal written evidence governed by **Order 41** of Cap. 4A / Cap. 336H. _(For trial evidence-in-chief in writ actions, Hong Kong uses **Witness Statements** under Order 38, rule 2A verified by a Statement of Truth under Order 41A.)_
 
 ---
 
-## When affidavits are required
+## When affidavits / affirmations are required
 
-- Supporting an **Originating Application** (Order 6 / 15, ROC 2021) — see [`originating-application.md`](./originating-application.md).
-- **Affidavit of Evidence-in-Chief (AEIC)** for civil trials (Order 15 ROC 2021) — direct evidence-in-chief is reduced to writing.
-- Interlocutory applications (summary judgment, injunctions, security for costs, etc.).
-- Probate / family / mental-capacity proceedings — affidavits of due execution, of assets, etc.
+- Supporting or opposing an **Originating Summons** (Order 28, RHC Cap. 4A / RDC Cap. 336H) — see [`originating-application.md`](./originating-application.md).
+- Interlocutory applications (e.g., Order 14 summary judgment, Order 29 injunctions, Order 23 security for costs, Order 13A/19 setting aside default judgment).
+- Probate, matrimonial, and insolvency applications where prescribed by the relevant rules.
 
-## Drafting principles
+## Drafting principles (Order 41)
 
-- **First-person, in the deponent's own words** — but counsel-drafted is the practical norm.
-- **Personal knowledge unless otherwise stated** — for information / belief from another source, state the source and basis of belief.
-- **One paragraph per fact** — numbered consecutively.
-- **Exhibits** identified by capital letters, paginated, and referred to by paragraph (e.g., "exhibited herewith and marked 'A-1' is a copy of …").
-- **No legal argument** — affidavits state facts, not submissions.
-- **No hearsay unless permissible** — apply [`s05-evidence-act.md`](../../_statute_corpus/s05-evidence-act.md).
+- **First-person narrative (Order 41, rule 1)** — expressed in the first person, divided into consecutively numbered paragraphs.
+- **Personal knowledge vs information and belief (Order 41, rule 5)** — an affidavit may contain only such facts as the deponent is able of the deponent's own knowledge to prove, except that in interlocutory proceedings (or where rules permit) statements of information or belief may be admitted **provided the sources and grounds thereof are stated**.
+- **No legal argument** — state facts, not legal submissions.
+- **Exhibits (Order 41, rule 11)** — documents referred to must be annexed/exhibited, paginated, and bear the prescribed signed exhibit certificate.
+- **Admissibility** — cross-check the **Evidence Ordinance (Cap. 8)** (see [`s05-evidence-ordinance.md`](../../_statute_corpus/s05-evidence-ordinance.md)).
 
 ---
 
 ## Template
 
 ```
-IN THE <COURT>
+IN THE <HIGH COURT OF THE HONG KONG SPECIAL ADMINISTRATIVE REGION | DISTRICT COURT OF THE HONG KONG SPECIAL ADMINISTRATIVE REGION>
+<COURT OF FIRST INSTANCE | >
 
-<ORIGINATING CLAIM | ORIGINATING APPLICATION> NO. <NO> OF <YEAR>
+<HIGH COURT ACTION | CIVIL ACTION | MISCELLANEOUS PROCEEDINGS> NO. <NO> OF <YEAR>
 
 BETWEEN
 
-    <CLAIMANT / APPLICANT FULL NAME>     ... Claimant / Applicant
+    <PLAINTIFF FULL NAME>                                               Plaintiff
 
                                     AND
 
-    <DEFENDANT / RESPONDENT FULL NAME>   ... Defendant / Respondent
+    <DEFENDANT FULL NAME>                                             Defendant
 
 
-AFFIDAVIT OF <DEPONENT FULL NAME>
+<AFFIDAVIT | AFFIRMATION> OF <DEPONENT FULL NAME>
 
 
-I, <DEPONENT FULL NAME>, NRIC / Passport No. <ID>, of <ADDRESS>, <Occupation>, do <solemnly and sincerely affirm | make oath and say> as follows:
+I, <DEPONENT FULL NAME>, holder of Hong Kong Identity Card / Passport No. <ID>, of <ADDRESS>, <OCCUPATION>, <make oath and say | do solemnly, sincerely and truly affirm and say> as follows:
 
-1.  I am the <Claimant | Applicant | Director of the Claimant company | Solicitor having conduct of the matter on behalf of the Claimant>, and I am authorised to affirm / swear this affidavit on <my own behalf | the Claimant's behalf>.
+1.  I am the <Plaintiff | Defendant | Director of the Plaintiff company | Solicitor having conduct of this matter on behalf of the Plaintiff>, and I am duly authorised to <swear | affirm> this <affidavit | affirmation> on <my own behalf | the Plaintiff's behalf>.
 
-2.  I have personal knowledge of the matters deposed to herein, save where I expressly state otherwise. Where I depose to matters from information or belief, I state the source thereof and verily believe the same to be true.
+2.  The matters deposed to herein are within my own personal knowledge save where otherwise stated. Where matters are stated on information or belief, I state the source of my information and the grounds of my belief and verily believe the same to be true.
 
-3.  I refer to <DOCUMENT / EVENT> in support of <APPLICATION / CLAIM>.
+3.  I make this <affidavit | affirmation> in support of <APPLICATION / ORIGINATING SUMMONS>.
 
-4.  On <DATE>, <MATERIAL FACT>. Exhibited herewith and marked "<DEPONENT INITIALS>-1" is a true copy of <DOCUMENT>.
+4.  On <DATE>, <MATERIAL FACT>. There is now produced and shown to me marked "<DEPONENT INITIALS>-1" a true copy of <DOCUMENT>.
 
-5.  On <DATE>, <MATERIAL FACT>. Exhibited herewith and marked "<DEPONENT INITIALS>-2" is a true copy of <DOCUMENT>.
+5.  On <DATE>, <MATERIAL FACT>. There is now produced and shown to me marked "<DEPONENT INITIALS>-2" a true copy of <DOCUMENT>.
 
 6.  <CONTINUE PARAGRAPH-BY-PARAGRAPH NARRATIVE OF FACTS IN CHRONOLOGICAL ORDER, WITH EXHIBIT REFERENCES.>
 
-7.  In the premises, I respectfully <ask this Honourable Court to grant the reliefs set out in the Originating Application | confirm the matters set out in the Statement of Claim | etc.>.
+7.  In the premises, I respectfully ask this Honourable Court for an order in terms of the <Summons | Originating Summons>.
 
 
-AFFIRMED / SWORN by the said           )
+<SWORN | AFFIRMED> by the said          )
 <DEPONENT FULL NAME>                   )
-at <CITY> on <DATE>                    )       _______________________
+at <ADDRESS / PLACE>, Hong Kong        )
+this <DAY> day of <MONTH> <YEAR>.      )       _______________________
                                        )       Deponent
 Before me,
 
 ___________________________________
-<NAME OF COMMISSIONER FOR OATHS / NOTARY PUBLIC / OFFICER AUTHORISED>
-<TITLE>
-<ADDRESS>
+<NAME OF SOLICITOR / COMMISSIONER FOR OATHS / NOTARY PUBLIC>
+<QUALIFICATION & FIRM / OFFICE>
+<HONG KONG ADDRESS>
+
+<IF DEPONENT DOES NOT UNDERSTAND ENGLISH, ADD INTERPRETER CLAUSE UNDER ORDER 41, RULE 3.>
 
 
-This affidavit is filed by:
-<LAW PRACTICE NAME>
-Solicitors for the <Claimant | Applicant | Defendant | Respondent>
-<ADDRESS>
+This <affidavit | affirmation> is filed on behalf of the <Plaintiff | Defendant> by:
+<SOLICITORS FIRM NAME>
+Solicitors for the <Plaintiff | Defendant>
+<HONG KONG ADDRESS FOR SERVICE>
 (Ref: <FILE REF>)
 ```
 
 ---
 
-## Exhibit / pagination discipline
+## Exhibit / pagination discipline (Order 41, rule 11 & Practice Directions)
 
-- Each exhibit bears a unique reference (typically `<DEPONENT INITIALS>-N`).
-- Exhibits paginated sequentially.
-- Cover sheet on each exhibit: "This is the document marked '<REF>' referred to in the affidavit of <DEPONENT NAME> affirmed / sworn on <DATE> before me." — signed by the Commissioner for Oaths.
+- Each exhibit bears a unique mark (typically `<DEPONENT INITIALS>-1`, `<DEPONENT INITIALS>-2`, or a single paginated bundle `<DEPONENT INITIALS>-1`).
+- Certificate on each exhibit (Order 41, rule 11):
+  `"This is the exhibit marked '<REF>' referred to in the <affidavit | affirmation> of <DEPONENT NAME> <sworn | affirmed> before me this <DATE>."` — signed by the Solicitor / Commissioner for Oaths / Notary Public before whom it is sworn or affirmed.
 
 ## Discipline checklist
 
-- [ ] **First-person voice** maintained throughout.
-- [ ] **Source of information / belief** stated wherever facts are not within personal knowledge.
-- [ ] **No legal submission** smuggled in — facts only.
-- [ ] **No hearsay unless permissible** (cross-check [`s05-evidence-act.md`](../../_statute_corpus/s05-evidence-act.md)).
-- [ ] **Exhibits paginated, indexed, and properly endorsed**.
-- [ ] **Commissioner for Oaths / Notary Public / authorised officer** with current authority.
-- [ ] **Identification confirmed** — NRIC / Passport sighted before affirmation.
-- [ ] **AI-use disclosure (if applicable)** — comply with Judiciary's *Guide on the Use of Generative AI Tools by Court Users* (October 2024).
-
-## Verbatim anchor (Evidence Act)
-> "Oral evidence must, in all cases whatever, be direct …"
-> — Section 62, Evidence Act 1893.
+- [ ] **First-person voice (Order 41, rule 1)** maintained throughout; paragraphs consecutively numbered.
+- [ ] **Sources and grounds (Order 41, rule 5)** stated for every statement on information or belief (note: only permissible in interlocutory proceedings unless otherwise allowed).
+- [ ] **No legal submissions** — facts only.
+- [ ] **Evidence Ordinance (Cap. 8)** compliance checked (see [`s05-evidence-ordinance.md`](../../_statute_corpus/s05-evidence-ordinance.md)).
+- [ ] **Exhibits paginated, indexed, and properly endorsed** under Order 41, rule 11.
+- [ ] **Jurat properly completed** before a Hong Kong Solicitor (who holds a current practising certificate and is independent of the deponent's party where required), Commissioner for Oaths, or Notary Public; interpreter clause added if needed.
+- [ ] **Practitioner sign-off** before filing and service.
 
 ## Cross-references
-- [`originating-application.md`](./originating-application.md) — affidavits as the evidentiary substrate in OA proceedings.
-- [`s05-evidence-act.md`](../../_statute_corpus/s05-evidence-act.md) — direct-evidence requirement; hearsay exceptions.
+- [`originating-application.md`](./originating-application.md) — Originating Summons proceedings.
+- [`s05-evidence-ordinance.md`](../../_statute_corpus/s05-evidence-ordinance.md) — Evidence Ordinance (Cap. 8) (documentary/computer records ss.22, 22A; civil hearsay Part IV).
