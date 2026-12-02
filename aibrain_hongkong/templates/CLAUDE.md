@@ -24,19 +24,19 @@ If pandoc is not installed, install it:
 
 Nothing about a matter, a client, or a draft leaves this laptop unless the advocate explicitly chooses to send it. No automatic uploads to cloud LLMs. No telemetry. If the advocate wires a cloud model (DeepSeek / Claude API / Gemini API), the advocate decides per-conversation what gets sent.
 
-### 3. BCI Rule 36 firewall
+### 3. Hong Kong conduct & practice-promotion firewall
 
-Before publishing or sending anything to the public — LinkedIn post, website copy, brochure, cold email — run the `/compliance` command (Gemini) or invoke the compliance skill (Claude). It catches solicitation/advertising language that violates Bar Council Rule 36 BEFORE you hit publish.
+Before publishing or sending anything to the public — LinkedIn post, website copy, brochure, cold email — run the `/compliance` command (Gemini) or invoke the compliance skill (Claude). It catches solicitation, touting, or non-compliant advertising/publicity language under the Solicitors' Practice Promotion Code (Law Society of Hong Kong) and the Hong Kong Bar Code of Conduct (Code of Conduct of the Bar of Hong Kong SAR) BEFORE you hit publish.
 
 ### 4. Citations get checked, never invented
 
-If you cite a Singapore authority ([2014] 3 SLR 761, [2020] SGCA n, [2020] SGHC n, or a Singapore Law Reports decision) / any case — run the `/citation` command to validate the format first. The firm does NOT invent citations. A single hallucinated authority is career-threatening (multiple Singaporean HCs have cautioned advocates).
+If you cite a Hong Kong authority (`[YYYY] HKCFA n`, `[YYYY] HKCA n`, `[YYYY] HKCFI n`, `[YYYY] HKDC n`, `[YYYY] HKFC n`, `(YYYY) n HKLRD n`, `[YYYY] n HKC n`, `(YYYY) n HKCFAR n`) or any case — run the `/citation` command to validate the format first. The firm does NOT invent citations. A single hallucinated authority is career-threatening.
 
 ### 5. Matter folders follow this layout
 
 ```
 ~/Desktop/<FIRM_NAME>/
-  └── <matter-folder>/                  e.g., munjewar-vs-mukhi-s138/
+  └── <matter-folder>/                  e.g., chan-v-wong-hca/
       ├── matter.md                     The matter index — parties, court, case no, dates
       ├── docs/                         Source documents (PDFs, scans, originals)
       ├── drafts/                       Every draft, .md + .docx paired
@@ -59,9 +59,9 @@ After updating, this `CLAUDE.md` file is NOT overwritten (it's your firm's custo
 ## ✍️ Your firm's details
 
 - **Firm name:** <FIRM_NAME>
-- **Principal advocate:** <ADVOCATE_NAME>
-- **Bar Council enrolment:** <ENROLMENT_NO>
-- **Practice location:** <CITY, STATE>
+- **Principal / Practitioner:** <PRACTITIONER_NAME>
+- **Law Society / Bar Association roll & practising certificate:** <ADMISSION_OR_PC_NO>
+- **Practice location:** <DISTRICT, HONG KONG>
 - **Practice focus:** <PRACTICE_AREAS>
 - **AI model in use:** <MODEL_NAME — see MODEL_SETUP.md>
 
@@ -71,6 +71,6 @@ After updating, this `CLAUDE.md` file is NOT overwritten (it's your firm's custo
 
 Add your own rules below. They survive `aibrain-hongkong update`.
 
-- (e.g., "Check the Supreme Court / State Courts registry practice directions before filing")
-- (e.g., "For sale deed analysis, ALWAYS fetch the 7/12 extract before reporting on ownership status")
-- (e.g., "Bail applications need the FIR copy attached as Annexure A by default")
+- (e.g., "Check the High Court / District Court Practice Directions before filing")
+- (e.g., "For leasehold property analysis, ALWAYS check the Land Registry search and Government lease terms before reporting on title")
+- (e.g., "Bail applications need the charge sheet / brief facts and surety details checked before hearing")
