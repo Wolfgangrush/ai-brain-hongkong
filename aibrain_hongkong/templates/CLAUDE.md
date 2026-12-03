@@ -26,7 +26,7 @@ Nothing about a matter, a client, or a draft leaves this laptop unless the advoc
 
 ### 3. Hong Kong conduct & practice-promotion firewall
 
-Before publishing or sending anything to the public — LinkedIn post, website copy, brochure, cold email — run the `/compliance` command (Gemini) or invoke the compliance skill (Claude). It catches solicitation, touting, or non-compliant advertising/publicity language under the Solicitors' Practice Promotion Code (Law Society of Hong Kong) and the Hong Kong Bar Code of Conduct (Code of Conduct of the Bar of Hong Kong SAR) BEFORE you hit publish.
+Before publishing or sending anything to the public — LinkedIn post, website copy, brochure, cold email — run the `/compliance` command (Gemini) or invoke the compliance skill (Claude). It catches solicitation, touting, or non-compliant advertising/publicity language under the Solicitors' Practice Promotion Code (Law Society of Hong Kong) and the Hong Kong Bar Code of Conduct (Code of Conduct of the Bar of the Hong Kong Special Administrative Region) BEFORE you hit publish.
 
 ### 4. Citations get checked, never invented
 
